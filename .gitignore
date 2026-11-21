@@ -1,0 +1,21 @@
+# Xcode
+xcuserdata/
+DerivedData/
+*.xcuserstate
+build/
+
+# macOS
+.DS_Store
+
+# Python / ML
+.venv/
+__pycache__/
+*.pyc
+ml/datasets/raw/
+ml/models/checkpoints/
+*.pt
+*.pth
+
+# Secrets
+.env
+*.env.local

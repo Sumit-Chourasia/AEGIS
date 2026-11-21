@@ -1,0 +1,133 @@
+{
+  "root": "/Users/deveshshukla/AEGIS_data/raw/kaggle_archive/archive",
+  "classes": {
+    "Negative": {
+      "count": 20000,
+      "extensions": {
+        ".jpg": 20000
+      },
+      "dimensions": {
+        "227x227": 20000
+      },
+      "colour_components": {
+        "3": 20000
+      },
+      "progressive_jpegs": 0,
+      "bytes_min_median_max": [
+        1949,
+        5321,
+        11060
+      ]
+    },
+    "Positive": {
+      "count": 20000,
+      "extensions": {
+        ".jpg": 20000
+      },
+      "dimensions": {
+        "227x227": 20000
+      },
+      "colour_components": {
+        "3": 20000
+      },
+      "progressive_jpegs": 0,
+      "bytes_min_median_max": [
+        3845,
+        6655,
+        11972
+      ]
+    }
+  },
+  "issues": {},
+  "exact_duplicates": {
+    "groups": 1519,
+    "files_in_groups": 3117,
+    "cross_class_groups": 0,
+    "examples": [
+      [
+        "Negative/00005.jpg",
+        "Negative/10898.jpg"
+      ],
+      [
+        "Negative/00013.jpg",
+        "Negative/10914.jpg",
+        "Negative/13497.jpg"
+      ],
+      [
+        "Negative/00019.jpg",
+        "Negative/03300.jpg"
+      ],
+      [
+        "Negative/00021.jpg",
+        "Negative/01232.jpg"
+      ],
+      [
+        "Negative/00032.jpg",
+        "Negative/03805.jpg"
+      ],
+      [
+        "Negative/00037.jpg",
+        "Negative/00549.jpg"
+      ],
+      [
+        "Negative/00052.jpg",
+        "Negative/01015.jpg",
+        "Negative/03481.jpg"
+      ],
+      [
+        "Negative/00054.jpg",
+        "Negative/13330.jpg"
+      ],
+      [
+        "Negative/00058.jpg",
+        "Negative/02363.jpg"
+      ],
+      [
+        "Negative/00094.jpg",
+        "Negative/18761.jpg"
+      ],
+      [
+        "Negative/00100.jpg",
+        "Negative/15486.jpg",
+        "Negative/17625.jpg"
+      ],
+      [
+        "Negative/00110.jpg",
+        "Negative/11663.jpg"
+      ],
+      [
+        "Negative/00134.jpg",
+        "Negative/18716.jpg"
+      ],
+      [
+        "Negative/00143.jpg",
+        "Negative/08812.jpg"
+      ],
+      [
+        "Negative/00146.jpg",
+        "Negative/13808.jpg"
+      ],
+      [
+        "Negative/00151.jpg",
+        "Negative/05223.jpg"
+      ],
+      [
+        "Negative/00152.jpg",
+        "Negative/17048.jpg"
+      ],
+      [
+        "Negative/00155.jpg",
+        "Negative/03838.jpg"
+      ],
+      [
+        "Negative/00160.jpg",
+        "Negative/00271.jpg"
+      ],
+      [
+        "Negative/00167.jpg",
+        "Negative/12636.jpg"
+      ]
+    ],
+    "cross_class_examples": []
+  }
+}
