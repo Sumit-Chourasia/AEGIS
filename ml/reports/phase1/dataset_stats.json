@@ -1,0 +1,425 @@
+{
+  "dataset": "surface_crack_v1",
+  "source_files": {
+    "total": 40000,
+    "by_class": {
+      "Negative": 20000,
+      "Positive": 20000
+    },
+    "format": "JPEG baseline RGB, 227x227 (all files)",
+    "corrupt_or_truncated": 0
+  },
+  "exact_duplicates": {
+    "files_excluded": 1598,
+    "by_class": {
+      "no_crack": 1282,
+      "crack": 316
+    },
+    "cross_class": 0
+  },
+  "working_set": {
+    "images": 38402,
+    "by_label": {
+      "no_crack": 18718,
+      "crack": 19684
+    }
+  },
+  "colour_statistics": {
+    "crack": {
+      "rgb_mean": [
+        168.2,
+        163.2,
+        154.8
+      ],
+      "rgb_std_mean": [
+        31.6,
+        30.7,
+        29.5
+      ],
+      "brightness_p5_p50_p95": [
+        127.0,
+        162.9,
+        192.9
+      ]
+    },
+    "no_crack": {
+      "rgb_mean": [
+        186.5,
+        181.2,
+        172.9
+      ],
+      "rgb_std_mean": [
+        8.8,
+        8.7,
+        8.7
+      ],
+      "brightness_p5_p50_p95": [
+        134.9,
+        182.0,
+        213.4
+      ]
+    }
+  },
+  "relations": {
+    "transform_copy": {
+      "candidates_tested": 55271,
+      "verified_pairs_by_transform": {
+        "identity": 5135,
+        "flip_lr": 3240,
+        "flip_tb": 3251,
+        "rot90": 0,
+        "rot180": 491,
+        "rot270": 0,
+        "transpose": 0,
+        "transverse": 0
+      }
+    },
+    "overlap_crop": {
+      "pairs_tested": 282018,
+      "verified_pairs": 11492,
+      "mae_histogram_overlap_ge_min": {
+        "0-1": 23,
+        "1-2": 6191,
+        "2-3": 4761,
+        "3-4": 863,
+        "4-5": 1643,
+        "5-6": 3885,
+        "6-7": 7298,
+        "7-8": 10496,
+        "8-9": 12217,
+        "9-10": 12837,
+        "10-11": 12464,
+        "11-12": 11653,
+        "12-13": 10875,
+        "13-14": 9630,
+        "14-15": 8960,
+        "15-16": 8160,
+        "16-17": 7762,
+        "17-18": 7323,
+        "18-19": 7296,
+        "19-20": 7129
+      },
+      "ncc_histogram_overlap_ge_min": {
+        "-0.20": 4896,
+        "-0.15": 11493,
+        "-0.10": 25660,
+        "-0.05": 48416,
+        "0.00": 58192,
+        "0.05": 40918,
+        "0.10": 24317,
+        "0.15": 15090,
+        "0.20": 10102,
+        "0.25": 7341,
+        "0.30": 5385,
+        "0.35": 3990,
+        "0.40": 3067,
+        "0.45": 2213,
+        "0.50": 1740,
+        "0.55": 1324,
+        "0.60": 971,
+        "0.65": 655,
+        "0.70": 428,
+        "0.75": 220,
+        "0.80": 108,
+        "0.85": 42,
+        "0.90": 100,
+        "0.95": 11242
+      }
+    },
+    "tile_adjacency": {
+      "right_to_left": {
+        "best_le_within": 4678,
+        "of_which_not_transform_copies": 26
+      },
+      "bottom_to_top": {
+        "best_le_within": 4685,
+        "of_which_not_transform_copies": 55
+      }
+    }
+  },
+  "split": {
+    "working_images": 38402,
+    "excluded_exact_duplicate_files": 1598,
+    "grouping_edges": {
+      "transform_copy": 12117,
+      "overlap_crop": 11492
+    },
+    "verified_groups": {
+      "count": 22825,
+      "singletons": 17381,
+      "images_in_multi_member_groups": 21021,
+      "largest": 60,
+      "size_histogram": {
+        "1": 17381,
+        "2": 2663,
+        "3": 1023,
+        "4": 534,
+        "5": 367,
+        "6": 204,
+        "7": 166,
+        "8": 94,
+        "9": 76,
+        "10": 67,
+        ">10": 250
+      },
+      "mixed_label_groups": 0
+    },
+    "scene_clustering": {
+      "chosen": {
+        "k": 250,
+        "colour_weight": 2.0
+      },
+      "evaluation": [
+        {
+          "k": 100,
+          "colour_weight": 0.0,
+          "lag1_co_cluster": 0.2043,
+          "random_co_cluster": 0.0179,
+          "largest_cluster_images": 738,
+          "lift": 11.41
+        },
+        {
+          "k": 100,
+          "colour_weight": 1.0,
+          "lag1_co_cluster": 0.2223,
+          "random_co_cluster": 0.0208,
+          "largest_cluster_images": 676,
+          "lift": 10.69
+        },
+        {
+          "k": 100,
+          "colour_weight": 2.0,
+          "lag1_co_cluster": 0.242,
+          "random_co_cluster": 0.0208,
+          "largest_cluster_images": 672,
+          "lift": 11.63
+        },
+        {
+          "k": 250,
+          "colour_weight": 0.0,
+          "lag1_co_cluster": 0.1577,
+          "random_co_cluster": 0.0077,
+          "largest_cluster_images": 300,
+          "lift": 20.48
+        },
+        {
+          "k": 250,
+          "colour_weight": 1.0,
+          "lag1_co_cluster": 0.1798,
+          "random_co_cluster": 0.0066,
+          "largest_cluster_images": 321,
+          "lift": 27.24
+        },
+        {
+          "k": 250,
+          "colour_weight": 2.0,
+          "lag1_co_cluster": 0.1965,
+          "random_co_cluster": 0.0082,
+          "largest_cluster_images": 291,
+          "lift": 23.96
+        },
+        {
+          "k": 500,
+          "colour_weight": 0.0,
+          "lag1_co_cluster": 0.1239,
+          "random_co_cluster": 0.0034,
+          "largest_cluster_images": 164,
+          "lift": 36.44
+        },
+        {
+          "k": 500,
+          "colour_weight": 1.0,
+          "lag1_co_cluster": 0.1532,
+          "random_co_cluster": 0.0037,
+          "largest_cluster_images": 176,
+          "lift": 41.41
+        },
+        {
+          "k": 500,
+          "colour_weight": 2.0,
+          "lag1_co_cluster": 0.1691,
+          "random_co_cluster": 0.0037,
+          "largest_cluster_images": 211,
+          "lift": 45.7
+        },
+        {
+          "k": 1000,
+          "colour_weight": 0.0,
+          "lag1_co_cluster": 0.1089,
+          "random_co_cluster": 0.0018,
+          "largest_cluster_images": 117,
+          "lift": 60.5
+        },
+        {
+          "k": 1000,
+          "colour_weight": 1.0,
+          "lag1_co_cluster": 0.1212,
+          "random_co_cluster": 0.0014,
+          "largest_cluster_images": 117,
+          "lift": 86.57
+        },
+        {
+          "k": 1000,
+          "colour_weight": 2.0,
+          "lag1_co_cluster": 0.1349,
+          "random_co_cluster": 0.0014,
+          "largest_cluster_images": 105,
+          "lift": 96.36
+        }
+      ],
+      "proxy_pairs": 15274
+    },
+    "split": {
+      "train": {
+        "images": 26887,
+        "crack": 13805,
+        "no_crack": 13082,
+        "fraction": 0.7001,
+        "crack_fraction": 0.5134,
+        "scene_clusters": 175,
+        "verified_groups": 15943
+      },
+      "val": {
+        "images": 5801,
+        "crack": 2919,
+        "no_crack": 2882,
+        "fraction": 0.1511,
+        "crack_fraction": 0.5032,
+        "scene_clusters": 38,
+        "verified_groups": 3481
+      },
+      "test": {
+        "images": 5714,
+        "crack": 2960,
+        "no_crack": 2754,
+        "fraction": 0.1488,
+        "crack_fraction": 0.518,
+        "scene_clusters": 37,
+        "verified_groups": 3401
+      }
+    }
+  },
+  "leakage_audit": {
+    "val": {
+      "nearest_train_cosine": {
+        "p50": 0.8808,
+        "p90": 0.9476,
+        "p99": 0.9642,
+        "p99.9": 0.9731,
+        "max": 0.9781
+      },
+      "nearest_same_split_other_group_cosine": {
+        "p50": 0.8864,
+        "p90": 0.9549,
+        "p99": 0.9695,
+        "p99.9": 0.9765,
+        "max": 0.986
+      },
+      "n_nearest_train_ge_0.95": 475,
+      "n_nearest_same_split_ge_0.95": 846,
+      "fraction_closer_to_train_than_to_own_split": 0.4311
+    },
+    "test": {
+      "nearest_train_cosine": {
+        "p50": 0.8736,
+        "p90": 0.9524,
+        "p99": 0.966,
+        "p99.9": 0.9724,
+        "max": 0.9782
+      },
+      "nearest_same_split_other_group_cosine": {
+        "p50": 0.8843,
+        "p90": 0.9575,
+        "p99": 0.9704,
+        "p99.9": 0.9757,
+        "max": 0.9784
+      },
+      "n_nearest_train_ge_0.95": 698,
+      "n_nearest_same_split_ge_0.95": 1081,
+      "fraction_closer_to_train_than_to_own_split": 0.4072
+    },
+    "baseline_random_image_split_test": {
+      "nearest_train_cosine": {
+        "p50": 0.9381,
+        "p90": 0.9677,
+        "p99": 1.0,
+        "p99.9": 1.0,
+        "max": 1.0
+      },
+      "n_nearest_train_ge_0.95": 1930,
+      "n_nearest_train_ge_0.99": 144,
+      "fraction_closer_to_train_than_to_own_split": 0.9022,
+      "verified_groups_crossing_splits": 1999
+    },
+    "review_sheet": "review_sheets/leakage_top_cross_split.jpg"
+  },
+  "label_review": {
+    "reviewer": "Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer",
+    "method": "blind: labels hidden, random + top-flagged items shuffled together",
+    "random/crack": {
+      "n": 100,
+      "disagree": 0,
+      "unclear": 1,
+      "disagree_rate": 0.0,
+      "disagree_rate_wilson95": [
+        0.0,
+        0.037
+      ],
+      "disagree_or_unclear_rate": 0.01,
+      "disagree_or_unclear_wilson95": [
+        0.0018,
+        0.0545
+      ]
+    },
+    "random/no_crack": {
+      "n": 100,
+      "disagree": 0,
+      "unclear": 4,
+      "disagree_rate": 0.0,
+      "disagree_rate_wilson95": [
+        0.0,
+        0.037
+      ],
+      "disagree_or_unclear_rate": 0.04,
+      "disagree_or_unclear_wilson95": [
+        0.0157,
+        0.0984
+      ]
+    },
+    "top_flagged/crack": {
+      "n": 40,
+      "disagree": 0,
+      "unclear": 2,
+      "disagree_rate": 0.0,
+      "disagree_rate_wilson95": [
+        0.0,
+        0.0876
+      ],
+      "disagree_or_unclear_rate": 0.05,
+      "disagree_or_unclear_wilson95": [
+        0.0138,
+        0.165
+      ]
+    },
+    "top_flagged/no_crack": {
+      "n": 40,
+      "disagree": 10,
+      "unclear": 14,
+      "disagree_rate": 0.25,
+      "disagree_rate_wilson95": [
+        0.1419,
+        0.4019
+      ],
+      "disagree_or_unclear_rate": 0.6,
+      "disagree_or_unclear_wilson95": [
+        0.446,
+        0.7365
+      ]
+    },
+    "uncertain_label_register": {
+      "auto_flagged_unreviewed": 88,
+      "reviewed_disagree": 10,
+      "reviewed_unclear": 21
+    }
+  }
+}

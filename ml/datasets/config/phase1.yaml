@@ -1,0 +1,40 @@
+# Phase 1 dataset preparation config. All paths are relative to AEGIS_DATA_ROOT
+# (default ~/AEGIS_data); the raw dataset is never written to.
+dataset_name: surface_crack_v1
+raw_dir: raw/kaggle_archive/archive
+working_dir: working/surface_crack_v1
+class_map: {Negative: no_crack, Positive: crack}
+seed: 20261121
+
+features:
+  embedding_model: resnet50_imagenet1k_v2
+  batch_size: 128
+
+grouping:
+  # Values chosen from measured distributions (reports/phase1/source_investigation.json,
+  # relations_summary.json and the review sheets); see DATASET_AUDIT.md for evidence.
+  phash_candidate_max: 8        # copies sit at 0-2, unrelated images start at ~4-6
+  copy_max_mae: 5.0             # verified copies: grey MAE ~1-3; non-copies: >= ~11
+  overlap_knn: 10               # embedding neighbours tested for shifted overlap
+  overlap_min_fraction: 0.25    # overlapping region must cover >= 25% of the crop
+  overlap_max_mae: null         # disabled: same-crack pairs with exposure change have MAE 6-25 but NCC >= 0.8
+  overlap_min_ncc: 0.80         # NCC histogram: spike >= 0.95; visually verified overlaps down to ~0.87
+
+split:
+  ratios: {train: 0.70, val: 0.15, test: 0.15}
+  n_folds: 20                   # 3 folds test, 3 folds val, 14 folds train
+
+scene_clustering:
+  # Proxy for same-source-photo relationships that cannot be pixel-verified.
+  # Candidates are evaluated on filename-adjacent positive pairs (see split_stats.json).
+  pca_dims: 32
+  k_candidates: [100, 250, 500, 1000]
+  colour_weight_candidates: [0.0, 1.0, 2.0]
+  k: 250
+  colour_weight: 2.0
+
+label_review:
+  flag_threshold: 0.5           # auto-flag when >= 50% of cross-group neighbours carry the other label
+  random_per_class: 100
+  flagged_per_class: 40
+  reviewer: "Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer"

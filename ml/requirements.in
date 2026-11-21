@@ -1,0 +1,11 @@
+torch
+torchvision
+coremltools
+numpy
+pillow
+scikit-learn
+pyyaml
+matplotlib
+imagehash
+pandas
+pytest

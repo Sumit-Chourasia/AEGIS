@@ -1,0 +1,54 @@
+{
+  "val": {
+    "nearest_train_cosine": {
+      "p50": 0.8808,
+      "p90": 0.9476,
+      "p99": 0.9642,
+      "p99.9": 0.9731,
+      "max": 0.9781
+    },
+    "nearest_same_split_other_group_cosine": {
+      "p50": 0.8864,
+      "p90": 0.9549,
+      "p99": 0.9695,
+      "p99.9": 0.9765,
+      "max": 0.986
+    },
+    "n_nearest_train_ge_0.95": 475,
+    "n_nearest_same_split_ge_0.95": 846,
+    "fraction_closer_to_train_than_to_own_split": 0.4311
+  },
+  "test": {
+    "nearest_train_cosine": {
+      "p50": 0.8736,
+      "p90": 0.9524,
+      "p99": 0.966,
+      "p99.9": 0.9724,
+      "max": 0.9782
+    },
+    "nearest_same_split_other_group_cosine": {
+      "p50": 0.8843,
+      "p90": 0.9575,
+      "p99": 0.9704,
+      "p99.9": 0.9757,
+      "max": 0.9784
+    },
+    "n_nearest_train_ge_0.95": 698,
+    "n_nearest_same_split_ge_0.95": 1081,
+    "fraction_closer_to_train_than_to_own_split": 0.4072
+  },
+  "baseline_random_image_split_test": {
+    "nearest_train_cosine": {
+      "p50": 0.9381,
+      "p90": 0.9677,
+      "p99": 1.0,
+      "p99.9": 1.0,
+      "max": 1.0
+    },
+    "n_nearest_train_ge_0.95": 1930,
+    "n_nearest_train_ge_0.99": 144,
+    "fraction_closer_to_train_than_to_own_split": 0.9022,
+    "verified_groups_crossing_splits": 1999
+  },
+  "review_sheet": "review_sheets/leakage_top_cross_split.jpg"
+}

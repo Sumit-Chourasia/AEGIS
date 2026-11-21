@@ -1,6 +1,6 @@
 # AEGIS — Phase 0 Project Assessment
 
-Date: 2026-11-21 · Repo: `~/Desktop/AEGIS` (fresh template, commit `ebc1ed0`) · Status: **Phase 0 complete, awaiting approval**
+Date: 2026-11-21 · Repo: `~/Desktop/AEGIS` (fresh template, commit `ebc1ed0`) · Status: **Phase 0 complete and approved**; current status in PROJECT_STATUS.md
 
 ## 1. Environment
 
@@ -21,15 +21,15 @@ Date: 2026-11-21 · Repo: `~/Desktop/AEGIS` (fresh template, commit `ebc1ed0`) �
 
 Fresh Xcode 27 SwiftUI template: `AEGISApp.swift`, "Hello, world" `ContentView.swift`, asset catalog, `project.xcproj` with a folder-synchronised `AEGIS/` group. No tests, no `.gitignore`.
 
-| Setting | Current | Recommendation |
+| Setting | Phase 0 value | Applied (2026-11-21) |
 |---|---|---|
-| Deployment target | iOS 27.2 | iOS 17.0 (minimum for SwiftData / `@Observable`) |
-| Device family | 1,2,7 (incl. visionOS) | 1,2 |
+| Deployment target | iOS 27.2 | iOS 17.0 |
+| Device family / platforms | 1,2,7 (incl. visionOS, macOS) | 1,2 — iPhone and iPad only |
 | Swift language mode | 5.0 | 6.0 |
-| Bundle ID | `MIT.AEGIS` | A reverse-DNS ID you control |
-| Test targets | none | Unit (Swift Testing) + UI (XCUITest) |
+| Bundle ID | `MIT.AEGIS` | `local.aegis.dev` — **temporary placeholder; must be replaced** |
+| Test targets | none | AEGISTests (Swift Testing), AEGISUITests (XCUITest) |
 
-**Prior work exists elsewhere:** an earlier session's repo at `~/Developer/AEGIS` (branch `phase/0-assessment`, mostly uncommitted) contains a completed Phase 1 dataset pipeline (deduplication, leakage-aware split, label review, 15 passing tests). Whether to reuse it is a decision for you (§9).
+**Prior work exists elsewhere:** an earlier session's repo at `~/Developer/AEGIS` (branch `phase/0-assessment`, mostly uncommitted) contains a completed Phase 1 dataset pipeline (deduplication, leakage-aware split, label review, 15 passing tests). It was migrated into this repo after verification (see DECISIONS.md D-005).
 
 ## 3. Dataset Inventory
 

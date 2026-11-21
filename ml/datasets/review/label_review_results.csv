@@ -1,0 +1,281 @@
+review_id,image_id,file_id,given_label,sample,knn_disagreement,observed,outcome,note,reviewer
+R001,img_91fbed8d4710fee7,neg_05017,no_crack,random,0.0,no_crack,agree,surface pits only,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R002,img_5926a43ae1132b37,neg_00745,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R003,img_202550a7aeb0fd1d,pos_10865_1,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R004,img_d85b2cf1e1d39090,pos_10963_1,crack,random,0.0,crack,agree,crack with spalled cavity,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R005,img_e8c71171035c4240,neg_13349,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R006,img_591595291d15ec30,neg_09546,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R007,img_f7e835c8f5133c08,neg_03766,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R008,img_a3efcb843fca72f9,neg_10405,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R009,img_a43814335cb42171,pos_14873_1,crack,random,0.1,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R010,img_e238d1f7ce1e93bf,neg_18138,no_crack,top_flagged,0.7,unclear,unclear,faint thin diagonal line with efflorescence; could be hairline crack or surface mark,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R011,img_71117156541baf5d,pos_08635,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R012,img_6aa3e68edcac047d,neg_15991,no_crack,top_flagged,0.9,unclear,unclear,broken/spalled surface without a clear crack line,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R013,img_80f99c3f8e3fcca2,neg_07012,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R014,img_bd4895d22f277a67,pos_05360,crack,top_flagged,0.8,crack,agree,hairline,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R015,img_0422327f01e81dac,pos_04668,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R016,img_4a87d920485556df,pos_18984_1,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R017,img_bf746c6b58e464e4,pos_07472,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R018,img_9cca132289ee939d,pos_09825,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R019,img_9f2d58253d015dcc,pos_07160,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R020,img_013ec7065417039b,pos_13116_1,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R021,img_76e0397f4b92c45e,neg_05507,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R022,img_cdd467820270198f,neg_08975,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R023,img_475c150ca60ace52,neg_09415,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R024,img_dad16d33f1603bdd,pos_19112_1,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R025,img_4018d86ae8938a67,pos_07026,crack,top_flagged,0.9,crack,agree,thin crack,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R026,img_7eb3eba6db64d736,pos_16046_1,crack,top_flagged,1.0,crack,agree,crack only in bottom-left corner,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R027,img_9a723663bfc611db,neg_13666,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R028,img_0d26403ff0339769,pos_07321,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R029,img_99c825b0d6ade478,pos_04292,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R030,img_dedb441cb98d2d61,neg_01278,no_crack,top_flagged,0.4,unclear,unclear,thin straight dark line (crack vs fibre/wire) next to paint,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R031,img_123a9b5ddc6fa6e8,neg_10271,no_crack,top_flagged,0.5,unclear,unclear,dark blob at lower-left edge; no linear crack visible,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R032,img_2a27c6eb7b6daca8,neg_09510,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R033,img_ef8c0b54e13e17b1,neg_03390,no_crack,top_flagged,0.4,no_crack,agree,paint splash,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R034,img_576db17d3b44b459,neg_05872,no_crack,top_flagged,0.6,crack,disagree,hairline crack through paint spot,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R035,img_23f7320794878a8e,pos_01240,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R036,img_17e406de47db511b,pos_02591,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R037,img_e0c296fad99f3dbe,neg_19293,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R038,img_195a9aefd7286aa9,neg_11342,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R039,img_59372268c0e393a4,neg_09153,no_crack,top_flagged,0.7,unclear,unclear,light linear feature - possibly sealed/filled crack or scratch,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R040,img_a74e1185262adfae,pos_11383_1,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R041,img_f3dddc2d6f4c3257,neg_03703,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R042,img_1604de2323dc16cf,neg_06291,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R043,img_4d1eea0bfddc83da,pos_03045,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R044,img_d183e5e97f274c71,neg_10222,no_crack,random,0.0,no_crack,agree,rough deteriorated patch; no crack line,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R045,img_930969458a1e0cae,pos_03937,crack,top_flagged,0.8,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R046,img_b961fbe85143ba5d,pos_05570,crack,top_flagged,0.9,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R047,img_1c83bfa029586f6e,pos_13848_1,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R048,img_edaafe17ad016f65,pos_10378_1,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R049,img_37ab1a69928c99c8,neg_03066,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R050,img_4a2a76b0966b3f9a,pos_05060,crack,top_flagged,1.0,crack,agree,thin crack,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R051,img_746fc5e7e309fc00,pos_15891_1,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R052,img_48a2bb18fb8d6e10,neg_02177,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R053,img_793b0cc59c13ef01,pos_07174,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R054,img_1f33864c3102e062,pos_13503_1,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R055,img_c3f158ff0c0c65b7,neg_03578,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R056,img_fad207c772fa224b,neg_08548,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R057,img_f79a957296873752,pos_05443,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R058,img_d1234456b6c25ee8,neg_02712,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R059,img_dca0ef016cc185b5,neg_14320,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R060,img_21a7c34fdd980bcc,neg_11834,no_crack,top_flagged,0.4,no_crack,agree,white debris on surface,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R061,img_1e329c445809a143,pos_06709,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R062,img_f18463cd6b3e62f2,neg_07924,no_crack,top_flagged,0.7,unclear,unclear,dark spalled cavity at lower right; no clear crack line,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R063,img_2fbcd69c74c9c52c,neg_10488,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R064,img_b5ef0ae6d50858b1,neg_11352,no_crack,top_flagged,0.5,unclear,unclear,small crack-like jagged mark in top-left corner only,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R065,img_61948055c4474f34,neg_05232,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R066,img_70a40820a105bf73,pos_02816,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R067,img_cb312beac9dafa1f,neg_02219,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R068,img_1130cdf2d26c5294,pos_02965,crack,random,0.1,crack,agree,thin crack on brushed surface,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R069,img_c1331a5b565f766f,neg_00463,no_crack,top_flagged,0.4,no_crack,agree,paint,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R070,img_4eb83db07deb0d15,neg_08641,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R071,img_7242a3b4c2bd0978,neg_01273,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R072,img_bb26285950887241,neg_01162,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R073,img_80961af724c5e075,pos_11066_1,crack,top_flagged,0.8,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R074,img_9b0f3862a4f220f9,pos_14304_1,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R075,img_195ac49aad9ceb7f,pos_03094,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R076,img_c34850bac74459c3,neg_16771,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R077,img_238640ce6ab49d1c,pos_11973_1,crack,top_flagged,1.0,unclear,unclear,very faint diagonal line,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R078,img_4da10612a9215b4a,pos_18985_1,crack,top_flagged,1.0,crack,agree,hairline across centre,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R079,img_1c364200316341f4,pos_16782_1,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R080,img_79eb229145f6b87b,neg_07169,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R081,img_8315c0747e2f974c,neg_11381,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R082,img_ff8ab31b77b51771,neg_07154,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R083,img_36978bcc31001b71,neg_06266,no_crack,random,0.0,unclear,unclear,faint diagonal line upper left,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R084,img_95b0dccfd45cd7ce,pos_02517,crack,top_flagged,0.8,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R085,img_d3f96d31e0466722,neg_02379,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R086,img_399c9d255bde557f,neg_03299,no_crack,top_flagged,0.5,unclear,unclear,dark line through painted area - possibly crack,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R087,img_7cd5eddd64567edf,pos_04198,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R088,img_c45957ce3ec34c33,neg_01096,no_crack,top_flagged,0.7,no_crack,agree,dark stain,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R089,img_81a0b4156ba81c2a,neg_09552,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R090,img_fc9a264bc29cfd55,neg_10040,no_crack,top_flagged,0.4,no_crack,agree,stains,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R091,img_78fccace804e72f2,pos_13294_1,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R092,img_aa1c4d28ce50f985,pos_10632_1,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R093,img_bbd90e819eed6038,pos_16938_1,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R094,img_b239b4e5d0962f1e,neg_11916,no_crack,top_flagged,0.5,no_crack,agree,stains,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R095,img_2d4a42e57f4f1a23,pos_11981_1,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R096,img_5709b54f98b8c6e6,pos_00299,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R097,img_0c8af8cf0f9b6719,neg_07399,no_crack,random,0.0,unclear,unclear,faint vertical line at left edge,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R098,img_00ed594cd0545de3,pos_09388,crack,top_flagged,1.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R099,img_ee2d6e1034ce2bf4,neg_13694,no_crack,top_flagged,0.6,unclear,unclear,straight dark line with knot - looks like a fibre/hair rather than a crack,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R100,img_190fdcf44940ee07,pos_08426,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R101,img_930460d1e6c9adfa,pos_02673,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R102,img_be768825cf973ac9,neg_10355,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R103,img_3f265964d0a56bf3,pos_18856_1,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R104,img_e6f9a0bd7ba1a101,pos_08215,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R105,img_884bedc0459ea70a,pos_02985,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R106,img_d6659e3aa153b52d,pos_00804,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R107,img_2dc06ddd9d524f3e,neg_00017,no_crack,top_flagged,0.5,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R108,img_67af9ac1e7e24013,pos_05545,crack,top_flagged,0.8,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R109,img_911cc9d9d2e07694,pos_05024,crack,top_flagged,1.0,crack,agree,hairline,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R110,img_e177b7e4bd26ff99,neg_17221,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R111,img_dd193d1ab6feba19,neg_11791,no_crack,random,0.0,no_crack,agree,light horizontal streaks (formwork marks),Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R112,img_2b5c18450c47a923,pos_11863_1,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R113,img_7526e38c8f45d4f5,pos_06854,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R114,img_6bde4cc374ca1de6,pos_09609,crack,top_flagged,1.0,crack,agree,crack only in bottom-right corner,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R115,img_e58e7a6623cb8392,pos_13833_1,crack,top_flagged,1.0,crack,agree,faint hairline,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R116,img_6836a297bca5b30e,pos_10263_1,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R117,img_5d217a24aec22c4e,pos_13632_1,crack,top_flagged,0.8,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R118,img_83cacea92b0a9910,neg_16614,no_crack,top_flagged,0.5,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R119,img_7796560e5bd0251c,neg_06338,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R120,img_43bf780fc3c78a8e,pos_13607_1,crack,top_flagged,1.0,crack,agree,hairline cracks on dark surface,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R121,img_7706ea9016f34f6a,neg_12922,no_crack,random,0.0,no_crack,agree,tiny faint mark at left edge only,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R122,img_c0a86d4d68d1fdd8,pos_05739,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R123,img_df14de86ae5082cd,neg_11684,no_crack,top_flagged,0.4,unclear,unclear,dark vertical line through paint spot - possibly crack,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R124,img_32a70e72cb9f266d,neg_15142,no_crack,top_flagged,0.9,crack,disagree,branching thin cracks,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R125,img_98f88fac86084c34,neg_13715,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R126,img_c35c802c664b6c5e,neg_09664,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R127,img_716323e3f899ab22,neg_13681,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R128,img_fbc5d66a00d075e5,pos_07272,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R129,img_0e9a716dbdd8ce5d,neg_12632,no_crack,top_flagged,0.4,no_crack,agree,dark stain,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R130,img_68fded2ac6b19861,pos_02143,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R131,img_14a3beb237cbab8d,neg_11628,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R132,img_5cbc8611af781523,pos_12562_1,crack,top_flagged,0.9,crack,agree,thin crack with spall,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R133,img_4b826e853b2d3e01,pos_14820_1,crack,random,1.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R134,img_b4ec259860b78322,neg_05145,no_crack,top_flagged,0.5,no_crack,agree,mottled/efflorescence,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R135,img_eb9d842038b02cfa,neg_03407,no_crack,top_flagged,0.3,crack,disagree,thin hairline,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R136,img_5a52f293cacab96b,pos_12939_1,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R137,img_72288016805e3306,neg_14409,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R138,img_bd1daad6182e3e88,pos_15933_1,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R139,img_5861f41e36f5dd53,pos_00201,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R140,img_8a814f08684b4cd7,neg_13114,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R141,img_74c5c4a79d5a772f,neg_01442,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R142,img_f172cb97da665824,neg_11361,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R143,img_a6aa0cb694984bed,pos_01820,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R144,img_820e10ad5e0128af,pos_04969,crack,top_flagged,0.9,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R145,img_8831ca465e76e271,neg_10984,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R146,img_f87a01adb469933b,pos_03443,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R147,img_bcbbde0e0b63385b,neg_01209,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R148,img_3b388ee775a189ba,pos_13956_1,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R149,img_d5395be5fa7b6a94,pos_10796_1,crack,top_flagged,0.8,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R150,img_11286e2ffadb55d0,pos_14184_1,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R151,img_9784638861cee9f8,neg_06069,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R152,img_365c1b917300f01f,pos_18589_1,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R153,img_be491aee3e93cd46,neg_16196,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R154,img_fa6feebd514ffda5,pos_14163_1,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R155,img_c906ebf1fb036ebc,neg_16327,no_crack,random,0.0,no_crack,agree,motion blur,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R156,img_656e48f08d73464b,pos_05672,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R157,img_d962a654ceb28569,neg_09342,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R158,img_d1089d1174b04148,neg_13790,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R159,img_29b6c60fb4dac298,pos_17420_1,crack,top_flagged,1.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R160,img_c8ec5c0b63ba6439,neg_14862,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R161,img_94e68ec0f48dc0b2,pos_02407,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R162,img_23ed6b56bc48c5b8,pos_00353,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R163,img_501fee0f98a8746b,pos_16339_1,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R164,img_c04a32f23958ad9f,pos_13775_1,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R165,img_5c28972846d54e75,neg_16432,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R166,img_18ab63aee1d95971,pos_05833,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R167,img_26c6326aa3fcb609,pos_12929_1,crack,top_flagged,1.0,crack,agree,thin diagonal crack,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R168,img_b77ec74e104a6385,neg_07903,no_crack,top_flagged,0.8,crack,disagree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R169,img_f0fb1120edc02ce1,pos_09902,crack,top_flagged,1.0,crack,agree,faint hairline at right,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R170,img_3cb81f521c7279e7,pos_00774,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R171,img_bbbd2bdc008bcef7,neg_05960,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R172,img_8dc7be87f024c603,neg_01532,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R173,img_a0b99b9646883082,neg_01501,no_crack,random,0.0,unclear,unclear,faint light scratch-like lines,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R174,img_265dc3cba99ae3ab,pos_01970,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R175,img_13e5fdb1ebf6feaf,neg_06846,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R176,img_74ccb1501d3cef49,pos_13180_1,crack,top_flagged,0.8,crack,agree,hairline,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R177,img_6043cae3db71f348,neg_08455,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R178,img_28cbd1b0ad66705c,pos_06779,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R179,img_a206c2bd15490ca6,pos_17721_1,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R180,img_a3712c1c7abaf606,neg_17968,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R181,img_fad9ab9a1e00159c,neg_15415,no_crack,top_flagged,0.6,unclear,unclear,light wavy line - likely fibre/thread or sealed crack,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R182,img_15d7a27e7db66b87,neg_15393,no_crack,top_flagged,0.8,no_crack,agree,dark stain,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R183,img_32be9e984ff4132f,neg_17059,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R184,img_5ac23142c22daff0,pos_10172_1,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R185,img_9f9dd65126183d6c,neg_10822,no_crack,top_flagged,0.5,no_crack,agree,white deposit,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R186,img_e4789859a73c94cb,neg_14975,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R187,img_6cdd12efa8020d4b,pos_17818_1,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R188,img_e92a348a86656eff,pos_05634,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R189,img_435241e9c5442696,pos_11381_1,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R190,img_1fe15203d499257f,pos_17622_1,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R191,img_78e723e938e590c9,neg_14467,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R192,img_519da8c1c40bf370,neg_13383,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R193,img_068c22e2890b3bd0,pos_05302,crack,random,0.0,unclear,unclear,heavily blurred dark band - crack or shadow,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R194,img_d95678f4b56cb497,pos_01357,crack,top_flagged,0.9,crack,agree,hairline,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R195,img_b917ee251c85e7a4,neg_00026,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R196,img_f358ceb04ab10f92,neg_05280,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R197,img_c2651600dc662bac,neg_05351,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R198,img_1984d7bf98603238,pos_04261,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R199,img_9c4a81911b90bb0b,pos_12541_1,crack,top_flagged,0.9,crack,agree,hairline,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R200,img_0e91fa18b2629324,neg_18989,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R201,img_6ffeb69289d595de,neg_02525,no_crack,random,0.0,no_crack,agree,small marks only,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R202,img_21447d12b5e82653,neg_19968,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R203,img_888a5c062f3fcc5b,neg_14722,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R204,img_19ccd077d91c8df9,neg_19214,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R205,img_da750cec5eaa6882,pos_00101,crack,top_flagged,0.9,crack,agree,short cracks at left/bottom,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R206,img_ed6c3bc7f34cbc17,pos_15233_1,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R207,img_3eaf105235adca5f,pos_19601,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R208,img_3734ac4ee8eb8332,neg_11883,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R209,img_c3ac984f18759133,neg_14419,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R210,img_9279cc4076e1cdc4,neg_03246,no_crack,top_flagged,0.4,no_crack,agree,paint,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R211,img_75dd18f76c3a14ef,pos_16640_1,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R212,img_f75aca48875adb10,neg_10675,no_crack,top_flagged,0.5,no_crack,agree,leaf-shaped dark stain,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R213,img_1f817fc7897eab38,neg_04129,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R214,img_ec08283ac7ab54d6,pos_11017_1,crack,top_flagged,0.9,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R215,img_800b65d55ec168d4,neg_01556,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R216,img_3e5801955f8e6335,neg_14788,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R217,img_d2da3824e1f46a7f,pos_05150,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R218,img_3393170e27d0fff1,neg_16324,no_crack,top_flagged,0.9,unclear,unclear,light linear edges - possible spalled crack edge,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R219,img_86d53a95106d3442,pos_18342_1,crack,top_flagged,1.0,crack,agree,hairline,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R220,img_4f582d8a02673078,pos_13796_1,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R221,img_cff0c65a1a24f1ce,pos_05094,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R222,img_1443127b95aeaf29,pos_04958,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R223,img_75fd8ec78d38aa67,neg_17481,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R224,img_19b983f06a21da16,pos_05617,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R225,img_9c48581ffe1b90d9,pos_08659,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R226,img_d18be70e81138743,neg_11661,no_crack,top_flagged,0.5,no_crack,agree,light streak,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R227,img_8f319bde39510cc0,pos_09306,crack,top_flagged,0.8,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R228,img_6af96f86198b6263,neg_10685,no_crack,top_flagged,0.6,crack,disagree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R229,img_ca8746ba3cd07dd8,neg_01105,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R230,img_a7dd6246e11cd6ae,neg_11584,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R231,img_485d16e339609cc5,pos_09721,crack,top_flagged,0.9,crack,agree,crack only in bottom-left corner,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R232,img_1ee4503a8b22b036,neg_04520,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R233,img_7b44574092c2772a,pos_05189,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R234,img_357ce4a19dc78b01,pos_11016_1,crack,top_flagged,0.9,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R235,img_fe752b24e25a27a9,pos_03021,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R236,img_39d25bc51fae920a,neg_10587,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R237,img_29f96e115df42bad,neg_00226,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R238,img_53eb60d7ce1787aa,pos_18211_1,crack,top_flagged,1.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R239,img_f02b954eb1da8218,neg_04102,no_crack,top_flagged,0.3,crack,disagree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R240,img_1209f6a48099b8aa,pos_09494,crack,top_flagged,0.8,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R241,img_2678826da9847211,neg_03044,no_crack,top_flagged,0.7,unclear,unclear,mottled stains with faint line-like features,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R242,img_f83266eb72bed031,pos_05618,crack,top_flagged,0.8,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R243,img_1cb765c5dcaa2bb1,neg_01126,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R244,img_c8917a61b17151b5,pos_19191_1,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R245,img_31f61514ecd8f532,pos_09989,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R246,img_e8d82d6fc0f3d97a,neg_18504,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R247,img_e4bdc1345b009d32,neg_02432,no_crack,top_flagged,1.0,crack,disagree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R248,img_f590378404a65157,pos_04780,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R249,img_714989cf9153959b,pos_06631,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R250,img_2b605ecb1eb16afc,neg_13632,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R251,img_d077782d1bcc7b0d,neg_15760,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R252,img_9051d2fbff8486da,pos_16803_1,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R253,img_fdb4ecb3d1ad3485,pos_09335,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R254,img_c3b1d59f8bf55246,neg_15792,no_crack,top_flagged,0.8,crack,disagree,hairline,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R255,img_66f928d0e2b975fc,pos_05204,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R256,img_f2ea0c5388d42729,neg_05274,no_crack,random,0.0,unclear,unclear,faint feature along right edge,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R257,img_32b35a7a0581fb18,pos_11804_1,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R258,img_0143ac1e2d8069ca,pos_12478_1,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R259,img_7ec5842917f2319a,pos_11052_1,crack,top_flagged,1.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R260,img_18951e3dcc3ea6ac,pos_16622_1,crack,random,0.0,crack,agree,blurred dark crack line,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R261,img_ca684d2151a1cb96,neg_07786,no_crack,random,0.0,no_crack,agree,brushed texture,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R262,img_07d42c7b07809350,neg_10468,no_crack,top_flagged,0.7,unclear,unclear,white wavy lines - look like fibres/threads not a crack,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R263,img_3d998cd6dd9d9ed1,neg_05051,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R264,img_ea8217bbbf9b61e9,neg_14531,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R265,img_e610e08ca1f06c94,pos_19187_1,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R266,img_c3e5dffa45229a75,neg_06238,no_crack,top_flagged,0.4,no_crack,agree,white deposit,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R267,img_802f235f85c21a9a,neg_13047,no_crack,top_flagged,0.4,crack,disagree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R268,img_05bba2bc57115266,pos_06344,crack,top_flagged,1.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R269,img_aed6d2968fa54bdc,neg_16191,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R270,img_fd49d7917a28da05,pos_11663_1,crack,top_flagged,1.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R271,img_44286691457cb619,pos_19241_1,crack,top_flagged,1.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R272,img_cf5457de83cb8b7d,neg_01783,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R273,img_63ff3a18149a7a5a,neg_13729,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R274,img_75e90befa7c2b898,pos_18391_1,crack,top_flagged,0.9,unclear,unclear,spalled cavity with possible crack edge,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R275,img_30b7c46f87e9839e,pos_17898_1,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R276,img_0c64db757af6269b,neg_12109,no_crack,random,0.0,no_crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R277,img_e282687173018b57,pos_00017,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R278,img_555f61dbe15023f2,pos_04640,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R279,img_8e01375c659e5497,pos_05219,crack,random,0.0,crack,agree,,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer
+R280,img_9eb58c205f35f0bb,neg_18685,no_crack,top_flagged,0.5,crack,disagree,thin vertical hairline,Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer

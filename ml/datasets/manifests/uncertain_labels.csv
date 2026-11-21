@@ -1,0 +1,120 @@
+image_id,file_id,given_label,status,observed,knn_disagreement,note,split
+img_02fc76201749c083,pos_15754_1,crack,auto_flagged_unreviewed,,0.5,,test
+img_070d5278bbf4e9d0,pos_04076,crack,auto_flagged_unreviewed,,0.7,,train
+img_0753d460439741a4,pos_18373_1,crack,auto_flagged_unreviewed,,0.6,,train
+img_07f10ea1c5049e22,pos_16658_1,crack,auto_flagged_unreviewed,,0.5,,train
+img_0930a99fa646b083,pos_10604_1,crack,auto_flagged_unreviewed,,0.6,,train
+img_0d21d3efbda1d60c,pos_08549,crack,auto_flagged_unreviewed,,0.5,,test
+img_0fee81217389f98e,pos_12927_1,crack,auto_flagged_unreviewed,,0.7,,train
+img_0ff0996cf3cd988f,pos_01042,crack,auto_flagged_unreviewed,,0.5,,train
+img_14eb3e5955ea24b1,pos_12755_1,crack,auto_flagged_unreviewed,,0.7,,train
+img_151b365fe9c62917,pos_18572_1,crack,auto_flagged_unreviewed,,0.5,,train
+img_15be48547d022fba,pos_05296,crack,auto_flagged_unreviewed,,0.7,,train
+img_15cf7126c946f8dd,pos_11250_1,crack,auto_flagged_unreviewed,,0.75,,train
+img_16268fe1cef9dd3d,pos_13825_1,crack,auto_flagged_unreviewed,,0.7,,train
+img_16c7b06caf2efa71,pos_13269_1,crack,auto_flagged_unreviewed,,0.6,,train
+img_232969f3f9c93480,pos_06986,crack,auto_flagged_unreviewed,,0.5,,train
+img_251308145cd39f39,pos_16948_1,crack,auto_flagged_unreviewed,,0.7,,train
+img_255f4d04ae38c558,pos_14443_1,crack,auto_flagged_unreviewed,,0.7,,train
+img_2ffc429c4c71fbe6,pos_10256_1,crack,auto_flagged_unreviewed,,0.5,,train
+img_31c5d6ae7de0c7d4,pos_09717,crack,auto_flagged_unreviewed,,0.5,,train
+img_3470b1dd47a66602,pos_11014_1,crack,auto_flagged_unreviewed,,0.7,,train
+img_3583858f11360712,pos_09607,crack,auto_flagged_unreviewed,,0.6,,train
+img_374c84f4a6cdc012,pos_13603_1,crack,auto_flagged_unreviewed,,0.6,,train
+img_3750309b269fda4a,pos_13095_1,crack,auto_flagged_unreviewed,,0.5,,train
+img_3e4a63d634ad5a88,pos_13963_1,crack,auto_flagged_unreviewed,,0.6,,train
+img_414bee96d4d35420,pos_15623_1,crack,auto_flagged_unreviewed,,0.5,,train
+img_426fb1ec9cbcf8a5,pos_18061_1,crack,auto_flagged_unreviewed,,0.5,,train
+img_4990e1a0283e91a9,pos_00148,crack,auto_flagged_unreviewed,,0.7,,train
+img_4e14fe00b49cc203,pos_10952_1,crack,auto_flagged_unreviewed,,0.7,,val
+img_4e1762427d313339,pos_15546_1,crack,auto_flagged_unreviewed,,0.8,,val
+img_5149478ed8c8dc84,pos_18458_1,crack,auto_flagged_unreviewed,,0.5,,train
+img_5b3ae726f1d54222,pos_17539_1,crack,auto_flagged_unreviewed,,0.6,,train
+img_5c202cb8a6b47a44,pos_07175,crack,auto_flagged_unreviewed,,0.5,,train
+img_5d36aced96678961,pos_18674_1,crack,auto_flagged_unreviewed,,0.6,,train
+img_6786ebf48e848334,pos_00181,crack,auto_flagged_unreviewed,,0.6,,train
+img_6878f02a9a121214,pos_14524_1,crack,auto_flagged_unreviewed,,0.5,,test
+img_69c1d815763c432c,pos_04285,crack,auto_flagged_unreviewed,,0.7,,train
+img_6a3ca75981344d52,pos_13142_1,crack,auto_flagged_unreviewed,,0.78,,train
+img_6b41d7ac3e0f6ea3,pos_10612_1,crack,auto_flagged_unreviewed,,0.5,,train
+img_6e5a4e2cdb0a84b2,pos_09431,crack,auto_flagged_unreviewed,,0.7,,val
+img_6e74e9bec29630dd,pos_14014_1,crack,auto_flagged_unreviewed,,0.5,,train
+img_6eafdf8620f993d3,pos_16631_1,crack,auto_flagged_unreviewed,,0.7,,val
+img_6f9ebdb9bb8ba296,pos_18417_1,crack,auto_flagged_unreviewed,,0.8,,train
+img_70f94f8a9691609e,pos_05090,crack,auto_flagged_unreviewed,,0.5,,train
+img_7394852acbaf183d,pos_14538_1,crack,auto_flagged_unreviewed,,0.6,,train
+img_7d8688a6714efd03,pos_00717,crack,auto_flagged_unreviewed,,0.6,,train
+img_862602a1a3ee7d36,pos_15816_1,crack,auto_flagged_unreviewed,,0.5,,train
+img_864e8ade734d7e55,pos_03943,crack,auto_flagged_unreviewed,,0.5,,train
+img_86fd70292ad95384,pos_14425_1,crack,auto_flagged_unreviewed,,0.6,,train
+img_886772696aab387c,pos_05248,crack,auto_flagged_unreviewed,,0.7,,val
+img_890f3759b4b09461,pos_05729,crack,auto_flagged_unreviewed,,0.7,,train
+img_8ac3544a21570541,pos_09661,crack,auto_flagged_unreviewed,,0.7,,train
+img_8b8288d0ecb5ab14,pos_13627_1,crack,auto_flagged_unreviewed,,0.6,,train
+img_8bd2e9f48ababb3c,pos_14086_1,crack,auto_flagged_unreviewed,,0.6,,train
+img_917bd6061f738ced,pos_18920_1,crack,auto_flagged_unreviewed,,0.7,,train
+img_93ebd712cad81663,pos_14502_1,crack,auto_flagged_unreviewed,,0.8,,train
+img_994a1e480f478501,pos_19485,crack,auto_flagged_unreviewed,,0.5,,train
+img_9e4fe27166643173,pos_18509_1,crack,auto_flagged_unreviewed,,0.5,,train
+img_9e7efdfeb48d52c4,pos_19314_1,crack,auto_flagged_unreviewed,,0.6,,train
+img_a03a98129ce05293,pos_02730,crack,auto_flagged_unreviewed,,0.7,,train
+img_a79e2458cc17bafe,pos_14218_1,crack,auto_flagged_unreviewed,,0.6,,val
+img_a870198199e81677,pos_19722,crack,auto_flagged_unreviewed,,0.7,,train
+img_ac47b95f7cf1f348,pos_03761,crack,auto_flagged_unreviewed,,0.5,,train
+img_ace1d7e0d1b130bb,pos_01633,crack,auto_flagged_unreviewed,,0.5,,train
+img_b159812f1bf19bb1,pos_05278,crack,auto_flagged_unreviewed,,0.6,,train
+img_b21451c6a40ba8be,pos_04389,crack,auto_flagged_unreviewed,,0.6,,val
+img_b3896b8d2bf3adf8,pos_19791,crack,auto_flagged_unreviewed,,0.5,,train
+img_b8a735f5d7c0899b,pos_06484,crack,auto_flagged_unreviewed,,0.5,,train
+img_ba645cb119b6acfc,pos_11948_1,crack,auto_flagged_unreviewed,,0.6,,val
+img_bb81dbdb82f9d288,pos_17680_1,crack,auto_flagged_unreviewed,,0.5,,train
+img_bcd154eda2ef8c9c,pos_12807_1,crack,auto_flagged_unreviewed,,0.5,,train
+img_befa9e18948bcc93,pos_18396_1,crack,auto_flagged_unreviewed,,0.6,,train
+img_c0d13a6fe52e32d7,pos_07716,crack,auto_flagged_unreviewed,,0.6,,train
+img_c5e5f3bc6106878c,pos_10000_1,crack,auto_flagged_unreviewed,,0.5,,train
+img_c97036015c654998,pos_11209_1,crack,auto_flagged_unreviewed,,0.5,,train
+img_d4b0d9aa2d8b8718,pos_03230,crack,auto_flagged_unreviewed,,0.6,,train
+img_ddab11108ccc5f73,pos_14544_1,crack,auto_flagged_unreviewed,,0.5,,test
+img_decb55c664894eef,pos_13106_1,crack,auto_flagged_unreviewed,,0.7,,val
+img_e516f20472c4c1dc,pos_09760,crack,auto_flagged_unreviewed,,0.6,,train
+img_e71e7cabc7f6e297,pos_15048_1,crack,auto_flagged_unreviewed,,0.5,,train
+img_e9a201b6298ee97d,pos_13842_1,crack,auto_flagged_unreviewed,,0.8,,test
+img_eca32db4f2be78a8,pos_03906,crack,auto_flagged_unreviewed,,0.7,,train
+img_eddcfd38121344f4,pos_07823,crack,auto_flagged_unreviewed,,0.6,,train
+img_f29503f79171a9ab,pos_04284,crack,auto_flagged_unreviewed,,0.7,,train
+img_f4578c6ec21e2565,pos_06570,crack,auto_flagged_unreviewed,,0.7,,val
+img_f4de16e15c990718,pos_01106,crack,auto_flagged_unreviewed,,0.6,,train
+img_fa77599f373be95a,pos_09762,crack,auto_flagged_unreviewed,,0.5,,train
+img_fab6db22890d3561,pos_00931,crack,auto_flagged_unreviewed,,0.5,,train
+img_fb6cabbc6d4ede57,pos_18457_1,crack,auto_flagged_unreviewed,,0.6,,train
+img_32a70e72cb9f266d,neg_15142,no_crack,reviewed_disagree,crack,0.9,branching thin cracks,train
+img_576db17d3b44b459,neg_05872,no_crack,reviewed_disagree,crack,0.6,hairline crack through paint spot,val
+img_6af96f86198b6263,neg_10685,no_crack,reviewed_disagree,crack,0.6,,val
+img_802f235f85c21a9a,neg_13047,no_crack,reviewed_disagree,crack,0.4,,train
+img_9eb58c205f35f0bb,neg_18685,no_crack,reviewed_disagree,crack,0.5,thin vertical hairline,train
+img_b77ec74e104a6385,neg_07903,no_crack,reviewed_disagree,crack,0.8,,val
+img_c3b1d59f8bf55246,neg_15792,no_crack,reviewed_disagree,crack,0.8,hairline,val
+img_e4bdc1345b009d32,neg_02432,no_crack,reviewed_disagree,crack,1.0,,train
+img_eb9d842038b02cfa,neg_03407,no_crack,reviewed_disagree,crack,0.3,thin hairline,train
+img_f02b954eb1da8218,neg_04102,no_crack,reviewed_disagree,crack,0.3,,val
+img_068c22e2890b3bd0,pos_05302,crack,reviewed_unclear,unclear,0.0,heavily blurred dark band - crack or shadow,train
+img_07d42c7b07809350,neg_10468,no_crack,reviewed_unclear,unclear,0.7,white wavy lines - look like fibres/threads not a crack,val
+img_0c8af8cf0f9b6719,neg_07399,no_crack,reviewed_unclear,unclear,0.0,faint vertical line at left edge,train
+img_123a9b5ddc6fa6e8,neg_10271,no_crack,reviewed_unclear,unclear,0.5,dark blob at lower-left edge; no linear crack visible,train
+img_238640ce6ab49d1c,pos_11973_1,crack,reviewed_unclear,unclear,1.0,very faint diagonal line,val
+img_2678826da9847211,neg_03044,no_crack,reviewed_unclear,unclear,0.7,mottled stains with faint line-like features,train
+img_3393170e27d0fff1,neg_16324,no_crack,reviewed_unclear,unclear,0.9,light linear edges - possible spalled crack edge,test
+img_36978bcc31001b71,neg_06266,no_crack,reviewed_unclear,unclear,0.0,faint diagonal line upper left,train
+img_399c9d255bde557f,neg_03299,no_crack,reviewed_unclear,unclear,0.5,dark line through painted area - possibly crack,train
+img_59372268c0e393a4,neg_09153,no_crack,reviewed_unclear,unclear,0.7,light linear feature - possibly sealed/filled crack or scratch,train
+img_6aa3e68edcac047d,neg_15991,no_crack,reviewed_unclear,unclear,0.9,broken/spalled surface without a clear crack line,train
+img_75e90befa7c2b898,pos_18391_1,crack,reviewed_unclear,unclear,0.9,spalled cavity with possible crack edge,train
+img_a0b99b9646883082,neg_01501,no_crack,reviewed_unclear,unclear,0.0,faint light scratch-like lines,test
+img_b5ef0ae6d50858b1,neg_11352,no_crack,reviewed_unclear,unclear,0.5,small crack-like jagged mark in top-left corner only,train
+img_dedb441cb98d2d61,neg_01278,no_crack,reviewed_unclear,unclear,0.4,thin straight dark line (crack vs fibre/wire) next to paint,train
+img_df14de86ae5082cd,neg_11684,no_crack,reviewed_unclear,unclear,0.4,dark vertical line through paint spot - possibly crack,train
+img_e238d1f7ce1e93bf,neg_18138,no_crack,reviewed_unclear,unclear,0.7,faint thin diagonal line with efflorescence; could be hairline crack or surface mark,train
+img_ee2d6e1034ce2bf4,neg_13694,no_crack,reviewed_unclear,unclear,0.6,straight dark line with knot - looks like a fibre/hair rather than a crack,train
+img_f18463cd6b3e62f2,neg_07924,no_crack,reviewed_unclear,unclear,0.7,dark spalled cavity at lower right; no clear crack line,train
+img_f2ea0c5388d42729,neg_05274,no_crack,reviewed_unclear,unclear,0.0,faint feature along right edge,train
+img_fad9ab9a1e00159c,neg_15415,no_crack,reviewed_unclear,unclear,0.6,light wavy line - likely fibre/thread or sealed crack,train

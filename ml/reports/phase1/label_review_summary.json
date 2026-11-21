@@ -1,0 +1,69 @@
+{
+  "reviewer": "Claude (AI assistant) - blind visual review of 227x227 crops; not a qualified engineer",
+  "method": "blind: labels hidden, random + top-flagged items shuffled together",
+  "random/crack": {
+    "n": 100,
+    "disagree": 0,
+    "unclear": 1,
+    "disagree_rate": 0.0,
+    "disagree_rate_wilson95": [
+      0.0,
+      0.037
+    ],
+    "disagree_or_unclear_rate": 0.01,
+    "disagree_or_unclear_wilson95": [
+      0.0018,
+      0.0545
+    ]
+  },
+  "random/no_crack": {
+    "n": 100,
+    "disagree": 0,
+    "unclear": 4,
+    "disagree_rate": 0.0,
+    "disagree_rate_wilson95": [
+      0.0,
+      0.037
+    ],
+    "disagree_or_unclear_rate": 0.04,
+    "disagree_or_unclear_wilson95": [
+      0.0157,
+      0.0984
+    ]
+  },
+  "top_flagged/crack": {
+    "n": 40,
+    "disagree": 0,
+    "unclear": 2,
+    "disagree_rate": 0.0,
+    "disagree_rate_wilson95": [
+      0.0,
+      0.0876
+    ],
+    "disagree_or_unclear_rate": 0.05,
+    "disagree_or_unclear_wilson95": [
+      0.0138,
+      0.165
+    ]
+  },
+  "top_flagged/no_crack": {
+    "n": 40,
+    "disagree": 10,
+    "unclear": 14,
+    "disagree_rate": 0.25,
+    "disagree_rate_wilson95": [
+      0.1419,
+      0.4019
+    ],
+    "disagree_or_unclear_rate": 0.6,
+    "disagree_or_unclear_wilson95": [
+      0.446,
+      0.7365
+    ]
+  },
+  "uncertain_label_register": {
+    "auto_flagged_unreviewed": 88,
+    "reviewed_disagree": 10,
+    "reviewed_unclear": 21
+  }
+}
