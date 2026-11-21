@@ -20,3 +20,15 @@ iOS 17.0 minimum (SwiftData / Observation); iPhone and iPad only (visionOS and m
 
 ## D-007: Python environment
 uv-managed Python 3.12 in the repo-local `.venv` (git-ignored), pinned by `ml/requirements.lock.txt`. Training uses Apple MPS.
+
+## D-008: Phase 2 training runs from macOS Terminal
+The Xcode agent's sandbox cannot read `~/AEGIS_data` (reads hang; settings-based allowlists were ineffective and removed). The dataset stays outside the repo (D-002). Training and real-data evaluation run from Terminal via `ml/training/run_phase2_training.sh`; the agent verifies outputs that are saved inside the repo.
+
+## D-009: No class weighting
+The train split is 13,805 crack vs 13,082 no_crack (ratio 1.055), so loss weighting is not justified. Unweighted cross-entropy is used; per-class metrics are still reported.
+
+## D-010: Test split locked during development
+`read_manifest`/`make_loader` refuse the test split unless `allow_test=True`, which only the final test script may pass after the model and threshold are frozen on validation data. Tested with a synthetic manifest whose test files do not exist.
+
+## D-011: Comparable experiments
+Both architectures share the manifests, the preprocessing (resize the full 227×227 crop to 224×224, ImageNet normalisation), the augmentation (train only), the seed and the hyperparameters; only `arch`/`name` differ (enforced by a test). Early stopping and best-checkpoint selection use validation loss.

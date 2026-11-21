@@ -1,0 +1,29 @@
+# Phase 2 experiment: efficientnet_b0. Identical to the other architecture except 'arch' and 'name'.
+name: efficientnet_b0_v1
+arch: efficientnet_b0
+seed: 20261121
+batch_size: 64
+num_workers: 6
+max_epochs: 20
+early_stopping:
+  monitor: val_loss        # selection/early stopping on validation loss (never test)
+  patience: 4
+  min_delta: 0.0005
+optimizer:
+  name: adamw
+  lr: 0.0003
+  weight_decay: 0.0001
+scheduler: cosine          # cosine decay over max_epochs
+dropout: 0.2
+loss:
+  name: cross_entropy
+  class_weights: null      # train split crack:no_crack = 1.055 -> weighting not justified
+augmentation:              # applied to the train split only
+  crop_scale: [0.7, 1.0]
+  rotation_degrees: 20
+  brightness: 0.3
+  contrast: 0.3
+  saturation: 0.2
+  hue: 0.02
+  blur_sigma_max: 1.5
+  blur_p: 0.2

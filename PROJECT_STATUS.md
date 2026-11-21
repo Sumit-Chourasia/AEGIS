@@ -7,7 +7,7 @@ Repo: `~/Desktop/AEGIS` · Updated: 2026-11-21
 | 0 Environment & dataset assessment | Complete (`2b2108b`) |
 | 1 Dataset cleaning & preparation | Complete — migrated from `~/Developer/AEGIS`, re-verified here |
 | Project configuration (iOS 17, iPhone/iPad, Swift 6, test targets) | Complete |
-| 2 Model training & evaluation | **Not started — awaiting approval** |
+| 2 Model training & evaluation | **Prepared, not run** — training must be started from macOS Terminal (see below) |
 | 3–13 | Not started |
 
 ## Implemented
@@ -17,7 +17,10 @@ Repo: `~/Desktop/AEGIS` · Updated: 2026-11-21
 - Xcode: app plus unit-test (Swift Testing) and UI-test (XCUITest) targets; shared `AEGIS` scheme.
 
 ## Under development
-- None.
+- Phase 2 training (`ml/training/`): shared data/model module, `train.py`, identical configs for MobileNetV3-Large and EfficientNet-B0, `run_phase2_training.sh` (Terminal), `verify_runs.py`. Verified on synthetic data only (`ml/tests/test_phase2_training.py`, 6 tests); **no real training run yet**.
+
+### Running Phase 2 training (Terminal only)
+`cd ~/Desktop/AEGIS && ml/training/run_phase2_training.sh` — pre-flight checks (dataset readable, MPS, source integrity, all ML tests, no overwrite), trains both models, then re-verifies integrity and runs `verify_runs.py`. Outputs go to `ml/models/checkpoints/<run>/` (git-ignored) and `ml/reports/phase2/`.
 
 ## Planned
 - Phases 2–13 per the master prompt. The app UI is still the template `ContentView`.
@@ -29,5 +32,6 @@ Repo: `~/Desktop/AEGIS` · Updated: 2026-11-21
 | 2 | No Apple Developer team, signing identity or paired iPhone | Blocks on-device acceptance criteria |
 | 3 | Commercial-use clearance of the dataset **pending** (Kaggle copy unverified; original CC BY 4.0) | Blocks commercial release |
 | 4 | `xcodebuild test` from the agent shell fails with `IDEPseudoTerminalDomain` "Pseudo Terminal Setup Error"; the same tests pass in Xcode | CLI/CI test runs need checking on another shell or CI runner |
-| 5 | coremltools 9.0 is tested only up to PyTorch 2.7; the env uses 2.15 | Possible Phase 3 export issues; may need a pinned older torch for export |
+| 5 | coremltools 9.0 is tested only up to PyTorch 2.7; the env uses 2.15 | Possible Phase 3 export issues. To be investigated separately before Phase 3 (e.g. an isolated export venv); no dependency changed without approval |
 | 6 | No external test set (e.g. SDNET2018) | Test metrics will be optimistic for field use |
+| 7 | The Xcode agent's sandbox blocks reads of `~/AEGIS_data` (open/read hangs; metadata works). Project- and Xcode-level `sandbox.filesystem.allowRead` settings had no effect and were removed | Training/evaluation on real data must run from Terminal; agent can only run synthetic-data tests and verify outputs |
