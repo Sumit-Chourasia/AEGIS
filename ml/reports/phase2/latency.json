@@ -1,0 +1,27 @@
+{
+  "machine": "Apple M4 Mac (development machine) \u2014 not representative of iPhone latency",
+  "runs": {
+    "mobilenet_v3_large_v1": {
+      "parameters": 4204594,
+      "pytorch_cpu_ms": 38.38,
+      "pytorch_mps_ms": 6.23,
+      "coreml_fp32_size_mb": 16.22,
+      "coreml_fp32_cpu_only_ms": 2.6,
+      "coreml_fp32_all_ms": 2.02,
+      "coreml_fp16_size_mb": 8.24,
+      "coreml_fp16_cpu_only_ms": 1.8,
+      "coreml_fp16_all_ms": 0.42
+    },
+    "efficientnet_b0_v1": {
+      "parameters": 4010110,
+      "pytorch_cpu_ms": 80.46,
+      "pytorch_mps_ms": 7.99,
+      "coreml_fp32_size_mb": 15.47,
+      "coreml_fp32_cpu_only_ms": 5.22,
+      "coreml_fp32_all_ms": 2.62,
+      "coreml_fp16_size_mb": 7.88,
+      "coreml_fp16_cpu_only_ms": 3.74,
+      "coreml_fp16_all_ms": 0.52
+    }
+  }
+}

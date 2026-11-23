@@ -1,0 +1,207 @@
+{
+  "history": [
+    {
+      "epoch": 1,
+      "lr": 0.00029815325108927063,
+      "train": {
+        "loss": 0.02364391084471723,
+        "accuracy": 0.9936400490943579,
+        "n": 26887
+      },
+      "val": {
+        "loss": 0.0066992018904327485,
+        "accuracy": 0.9979313911394587,
+        "n": 5801,
+        "crack_recall@0.5": 0.998972250770812,
+        "fpr@0.5": 0.003122831367106176,
+        "pr_auc": 0.9999822846268798
+      },
+      "epoch_seconds": 582.5,
+      "mps_driver_allocated_mb": 7688.1,
+      "process_peak_rss_mb": 643.2,
+      "best_so_far": true
+    },
+    {
+      "epoch": 2,
+      "lr": 0.00029265847744427303,
+      "train": {
+        "loss": 0.008618654875241601,
+        "accuracy": 0.9976940528880128,
+        "n": 26887
+      },
+      "val": {
+        "loss": 0.010339555772439994,
+        "accuracy": 0.9975866229960352,
+        "n": 5801,
+        "crack_recall@0.5": 0.9976019184652278,
+        "fpr@0.5": 0.0024288688410825814,
+        "pr_auc": 0.9999179223422829
+      },
+      "epoch_seconds": 623.1,
+      "mps_driver_allocated_mb": 8720.1,
+      "process_peak_rss_mb": 643.2,
+      "best_so_far": false
+    },
+    {
+      "epoch": 3,
+      "lr": 0.0002836509786282552,
+      "train": {
+        "loss": 0.009139390125789348,
+        "accuracy": 0.9973965113251757,
+        "n": 26887
+      },
+      "val": {
+        "loss": 0.006758806916513597,
+        "accuracy": 0.9977590070677469,
+        "n": 5801,
+        "crack_recall@0.5": 0.9976019184652278,
+        "fpr@0.5": 0.002081887578070784,
+        "pr_auc": 0.9998576897181302
+      },
+      "epoch_seconds": 609.3,
+      "mps_driver_allocated_mb": 8720.1,
+      "process_peak_rss_mb": 643.2,
+      "best_so_far": false
+    },
+    {
+      "epoch": 4,
+      "lr": 0.0002713525491562421,
+      "train": {
+        "loss": 0.006224452707589235,
+        "accuracy": 0.998177557927623,
+        "n": 26887
+      },
+      "val": {
+        "loss": 0.008345071317949437,
+        "accuracy": 0.9975866229960352,
+        "n": 5801,
+        "crack_recall@0.5": 0.9982870846180198,
+        "fpr@0.5": 0.003122831367106176,
+        "pr_auc": 0.9999326854128939
+      },
+      "epoch_seconds": 640.5,
+      "mps_driver_allocated_mb": 8720.1,
+      "process_peak_rss_mb": 643.2,
+      "best_so_far": false
+    },
+    {
+      "epoch": 5,
+      "lr": 0.0002560660171779821,
+      "train": {
+        "loss": 0.009214311886098496,
+        "accuracy": 0.9971361624576933,
+        "n": 26887
+      },
+      "val": {
+        "loss": 0.005275772184558793,
+        "accuracy": 0.9986209274263058,
+        "n": 5801,
+        "crack_recall@0.5": 0.999314833847208,
+        "fpr@0.5": 0.002081887578070784,
+        "pr_auc": 0.999971960634697
+      },
+      "epoch_seconds": 630.0,
+      "mps_driver_allocated_mb": 8728.1,
+      "process_peak_rss_mb": 643.2,
+      "best_so_far": true
+    },
+    {
+      "epoch": 6,
+      "lr": 0.000238167787843871,
+      "train": {
+        "loss": 0.0038837550966010974,
+        "accuracy": 0.9989586045300703,
+        "n": 26887
+      },
+      "val": {
+        "loss": 0.007948189530737775,
+        "accuracy": 0.9979313911394587,
+        "n": 5801,
+        "crack_recall@0.5": 0.999657416923604,
+        "fpr@0.5": 0.003816793893129771,
+        "pr_auc": 0.999967665565601
+      },
+      "epoch_seconds": 608.1,
+      "mps_driver_allocated_mb": 8728.1,
+      "process_peak_rss_mb": 643.2,
+      "best_so_far": false
+    },
+    {
+      "epoch": 7,
+      "lr": 0.00021809857496093204,
+      "train": {
+        "loss": 0.0038036717509687336,
+        "accuracy": 0.9987354483579425,
+        "n": 26887
+      },
+      "val": {
+        "loss": 0.00678192219722867,
+        "accuracy": 0.9981037752111704,
+        "n": 5801,
+        "crack_recall@0.5": 0.999314833847208,
+        "fpr@0.5": 0.003122831367106176,
+        "pr_auc": 0.9999649270127795
+      },
+      "epoch_seconds": 668.7,
+      "mps_driver_allocated_mb": 8728.1,
+      "process_peak_rss_mb": 643.2,
+      "best_so_far": false
+    },
+    {
+      "epoch": 8,
+      "lr": 0.00019635254915624216,
+      "train": {
+        "loss": 0.0037491227528241296,
+        "accuracy": 0.9989586045300703,
+        "n": 26887
+      },
+      "val": {
+        "loss": 0.007387383782058066,
+        "accuracy": 0.9981037752111704,
+        "n": 5801,
+        "crack_recall@0.5": 0.999657416923604,
+        "fpr@0.5": 0.0034698126301179735,
+        "pr_auc": 0.9999181755801582
+      },
+      "epoch_seconds": 599.1,
+      "mps_driver_allocated_mb": 8728.1,
+      "process_peak_rss_mb": 643.2,
+      "best_so_far": false
+    },
+    {
+      "epoch": 9,
+      "lr": 0.00017346516975603468,
+      "train": {
+        "loss": 0.0026684529553484635,
+        "accuracy": 0.9994049168743259,
+        "n": 26887
+      },
+      "val": {
+        "loss": 0.007645653417925108,
+        "accuracy": 0.9986209274263058,
+        "n": 5801,
+        "crack_recall@0.5": 0.999657416923604,
+        "fpr@0.5": 0.0024288688410825814,
+        "pr_auc": 0.9999756481800216
+      },
+      "epoch_seconds": 582.6,
+      "mps_driver_allocated_mb": 8728.1,
+      "process_peak_rss_mb": 643.2,
+      "best_so_far": false
+    }
+  ],
+  "best_val_loss": 0.005275772184558793,
+  "best_epoch": 5,
+  "total_seconds": 5545.6,
+  "stopped_early": true,
+  "device": "mps",
+  "torch": "2.15.0",
+  "provenance": {
+    "git_commit": "da31f23ba75794db9928f9e669891c398fd2880f",
+    "manifest": "/Users/deveshshukla/Desktop/AEGIS/ml/datasets/manifests/split_manifest.csv",
+    "manifest_sha256": "b9fddde616cceaa56bc116e9e410cb00d1a6a6be4db4951fde439ef01bf9ba40",
+    "config_sha256": "ddc210db65488235fe67adbf89be7da74afe4ae4bb791ddce1bdfe070601f47c",
+    "smoke_test": false
+  },
+  "completed": true
+}

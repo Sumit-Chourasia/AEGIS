@@ -1,0 +1,144 @@
+{
+  "history": [
+    {
+      "epoch": 1,
+      "lr": 0.00029815325108927063,
+      "train": {
+        "loss": 0.01886388072780837,
+        "accuracy": 0.9946070591735783,
+        "n": 26887
+      },
+      "val": {
+        "loss": 0.013321791957904094,
+        "accuracy": 0.9963799344940527,
+        "n": 5801,
+        "crack_recall@0.5": 0.9955464200068517,
+        "fpr@0.5": 0.002775850104094379,
+        "pr_auc": 0.9999232980099251
+      },
+      "epoch_seconds": 234.8,
+      "mps_driver_allocated_mb": 4476.9,
+      "process_peak_rss_mb": 480.1,
+      "best_so_far": true
+    },
+    {
+      "epoch": 2,
+      "lr": 0.00029265847744427303,
+      "train": {
+        "loss": 0.007257284011975575,
+        "accuracy": 0.9977684382787221,
+        "n": 26887
+      },
+      "val": {
+        "loss": 0.0070702802812602885,
+        "accuracy": 0.9977590070677469,
+        "n": 5801,
+        "crack_recall@0.5": 0.9972593353888318,
+        "fpr@0.5": 0.0017349063150589867,
+        "pr_auc": 0.9999700072356338
+      },
+      "epoch_seconds": 238.2,
+      "mps_driver_allocated_mb": 5508.9,
+      "process_peak_rss_mb": 480.1,
+      "best_so_far": true
+    },
+    {
+      "epoch": 3,
+      "lr": 0.0002836509786282552,
+      "train": {
+        "loss": 0.006989027983781828,
+        "accuracy": 0.997880016364786,
+        "n": 26887
+      },
+      "val": {
+        "loss": 0.010381796739641005,
+        "accuracy": 0.9975866229960352,
+        "n": 5801,
+        "crack_recall@0.5": 0.9958890030832477,
+        "fpr@0.5": 0.0006939625260235947,
+        "pr_auc": 0.9998808377394736
+      },
+      "epoch_seconds": 246.7,
+      "mps_driver_allocated_mb": 5508.9,
+      "process_peak_rss_mb": 480.1,
+      "best_so_far": false
+    },
+    {
+      "epoch": 4,
+      "lr": 0.0002713525491562421,
+      "train": {
+        "loss": 0.0052458704985503726,
+        "accuracy": 0.9986610629672332,
+        "n": 26887
+      },
+      "val": {
+        "loss": 0.007235321348775137,
+        "accuracy": 0.9982761592828823,
+        "n": 5801,
+        "crack_recall@0.5": 0.9979445015416238,
+        "fpr@0.5": 0.0013879250520471894,
+        "pr_auc": 0.9999436226346781
+      },
+      "epoch_seconds": 258.1,
+      "mps_driver_allocated_mb": 5508.9,
+      "process_peak_rss_mb": 480.1,
+      "best_so_far": false
+    },
+    {
+      "epoch": 5,
+      "lr": 0.0002560660171779821,
+      "train": {
+        "loss": 0.00661314049843249,
+        "accuracy": 0.998177557927623,
+        "n": 26887
+      },
+      "val": {
+        "loss": 0.007464006200010473,
+        "accuracy": 0.9982761592828823,
+        "n": 5801,
+        "crack_recall@0.5": 0.998972250770812,
+        "fpr@0.5": 0.0024288688410825814,
+        "pr_auc": 0.9999681008926433
+      },
+      "epoch_seconds": 281.7,
+      "mps_driver_allocated_mb": 5508.9,
+      "process_peak_rss_mb": 480.1,
+      "best_so_far": false
+    },
+    {
+      "epoch": 6,
+      "lr": 0.000238167787843871,
+      "train": {
+        "loss": 0.003984599509949268,
+        "accuracy": 0.9988098337486517,
+        "n": 26887
+      },
+      "val": {
+        "loss": 0.008285125835599183,
+        "accuracy": 0.9981037752111704,
+        "n": 5801,
+        "crack_recall@0.5": 0.9982870846180198,
+        "fpr@0.5": 0.002081887578070784,
+        "pr_auc": 0.9998688152431753
+      },
+      "epoch_seconds": 284.4,
+      "mps_driver_allocated_mb": 5508.9,
+      "process_peak_rss_mb": 480.1,
+      "best_so_far": false
+    }
+  ],
+  "best_val_loss": 0.0070702802812602885,
+  "best_epoch": 2,
+  "total_seconds": 1544.6,
+  "stopped_early": true,
+  "device": "mps",
+  "torch": "2.15.0",
+  "provenance": {
+    "git_commit": "da31f23ba75794db9928f9e669891c398fd2880f",
+    "manifest": "/Users/deveshshukla/Desktop/AEGIS/ml/datasets/manifests/split_manifest.csv",
+    "manifest_sha256": "b9fddde616cceaa56bc116e9e410cb00d1a6a6be4db4951fde439ef01bf9ba40",
+    "config_sha256": "e92a26358a5d52b14de62fd95448040ad9035e1925c35214c1f1e0396cef6255",
+    "smoke_test": false
+  },
+  "completed": true
+}

@@ -133,3 +133,20 @@ def test_run_script_explicit_architectures_resolve_independently(args):
 def test_run_script_rejects_unknown_architecture_before_preflight():
     r = resolve("resnet_does_not_exist")
     assert r.returncode == 2 and "Unknown architecture" in r.stdout
+
+
+# --- Phase 2 evaluation guards ---
+EVAL = REPO_ML / "evaluation"
+
+
+def test_only_final_test_may_open_the_test_split():
+    users = [p.name for p in list(EVAL.glob("*.py")) + list((REPO_ML / "training").glob("*.py"))
+             + list((REPO_ML / "export").glob("*.py")) if "allow_test=True" in p.read_text()]
+    assert users == ["final_test.py"]
+
+
+def test_final_test_refuses_without_committed_selection():
+    if (REPO_ML / "reports" / "phase2" / "selection.json").exists():
+        pytest.skip("selection already recorded")
+    r = subprocess.run([sys.executable, "-I", str(EVAL / "final_test.py")], capture_output=True, text=True, timeout=120)
+    assert r.returncode != 0 and "selection" in (r.stdout + r.stderr)

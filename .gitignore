@@ -19,3 +19,6 @@ ml/models/checkpoints/
 # Secrets
 .env
 *.env.local
+
+# Exported Core ML packages (regenerable; hashes in ml/models/coreml/export_manifest.json)
+ml/models/coreml/*.mlpackage/

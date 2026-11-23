@@ -7,7 +7,8 @@ Repo: `~/Desktop/AEGIS` · Updated: 2026-11-21
 | 0 Environment & dataset assessment | Complete (`2b2108b`) |
 | 1 Dataset cleaning & preparation | Complete — migrated from `~/Developer/AEGIS`, re-verified here |
 | Project configuration (iOS 17, iPhone/iPad, Swift 6, test targets) | Complete |
-| 2 Model training & evaluation | **Prepared, not run** — training must be started from macOS Terminal (see below) |
+| 2 Model training & evaluation | Training **done** (both models, Terminal, 2026-11-23); validation evaluation scripts ready — **awaiting Terminal run** (`ml/evaluation/run_phase2_eval.sh val`) |
+| 3 Core ML export | Both candidates exported (fp32/fp16) via `torch.export` with coremltools 9.0 + torch 2.15 — **no downgrade needed**; real-image parity pending the validation run |
 | 3–13 | Not started |
 
 ## Implemented
@@ -24,6 +25,11 @@ Repo: `~/Desktop/AEGIS` · Updated: 2026-11-21
 
 ## Planned
 - Phases 2–13 per the master prompt. The app UI is still the template `ContentView`.
+
+## Phase 2 results so far
+- MobileNetV3-Large: best epoch 2/6, val loss 0.0071, 25.7 min. EfficientNet-B0: best epoch 5/9, val loss 0.0053, 92.4 min (`ml/reports/phase2/training_runs.json`).
+- Core ML random-input parity: MobileNetV3 fp32 1e-7, fp16 1e-3; EfficientNet fp32 5e-4, **fp16 up to 1.0** (logits up to 116 on noise — overconfident out of distribution).
+- Mac latency (not iPhone): Core ML fp16 all-units 0.42 ms (MobileNetV3) vs 0.52 ms (EfficientNet); CPU-only fp32 2.6 vs 5.2 ms (`ml/reports/phase2/latency.json`).
 
 ## Blockers / open issues
 | # | Issue | Impact |
