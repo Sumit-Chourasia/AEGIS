@@ -1,5 +1,5 @@
 {
-  "root": "/Users/deveshshukla/AEGIS_data/raw/kaggle_archive/archive",
+  "root": "~/AEGIS_data/raw/kaggle_archive/archive",
   "classes": {
     "Negative": {
       "count": 20000,
