@@ -3,12 +3,24 @@
 # cannot read ~/AEGIS_data). Usage, from the repo root:
 #     ml/training/run_phase2_training.sh            # both models, sequentially
 #     ml/training/run_phase2_training.sh mobilenet_v3_large   # one model
+#     ml/training/run_phase2_training.sh --resolve-only [arch ...]  # print config paths, then exit
 # Reads the raw dataset read-only; all outputs go to ml/models/checkpoints/<run>/.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 PY=".venv/bin/python"
 RAW="${AEGIS_DATA_ROOT:-$HOME/AEGIS_data}/raw/kaggle_archive/archive"
-ARCHS=(${@:-mobilenet_v3_large efficientnet_b0})
+RESOLVE_ONLY=0
+if [[ ${1:-} == --resolve-only ]]; then RESOLVE_ONLY=1; shift; fi
+# One array element per architecture. (zsh does not word-split "${@:-a b}", so a
+# default written that way became the single element "a b".)
+if (( $# > 0 )); then ARCHS=("$@"); else ARCHS=(mobilenet_v3_large efficientnet_b0); fi
+for a in "${ARCHS[@]}"; do
+  [[ -f ml/training/configs/$a.yaml ]] || { echo "Unknown architecture '$a': ml/training/configs/$a.yaml not found"; exit 2; }
+done
+if (( RESOLVE_ONLY )); then
+  for a in "${ARCHS[@]}"; do echo "ml/training/configs/$a.yaml"; done
+  exit 0
+fi
 
 echo "== Pre-flight checks"
 [[ -x $PY ]] || { echo "Missing .venv — see PROJECT_STATUS.md"; exit 1; }

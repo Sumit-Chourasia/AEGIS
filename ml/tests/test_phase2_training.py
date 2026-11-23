@@ -102,3 +102,34 @@ def test_end_to_end_smoke_run(tmp_path, arch):
     assert model(torch.zeros(1, 3, 224, 224)).shape == (1, 2)
     for rec in hist["history"]:
         assert rec["val"]["n"] == 16 and rec["train"]["n"] == 16   # only train/val rows were used
+
+
+# --- Regression: run_phase2_training.sh argument parsing (2026-11-23) ---
+# zsh does not word-split "${@:-a b}", so the default architectures were joined into the
+# single config path "configs/mobilenet_v3_large efficientnet_b0.yaml".
+RUN_SCRIPT = REPO_ML / "training" / "run_phase2_training.sh"
+
+
+def resolve(*args):
+    return subprocess.run(["zsh", str(RUN_SCRIPT), "--resolve-only", *args], capture_output=True, text=True, timeout=60)
+
+
+def test_run_script_default_resolves_two_separate_configs():
+    r = resolve()
+    assert r.returncode == 0, r.stdout + r.stderr
+    lines = r.stdout.split()
+    assert lines == ["ml/training/configs/mobilenet_v3_large.yaml", "ml/training/configs/efficientnet_b0.yaml"]
+    for line in lines:
+        assert " " not in line and (REPO_ML.parent / line).is_file()
+
+
+@pytest.mark.parametrize("args", [["mobilenet_v3_large"], ["efficientnet_b0"], ["mobilenet_v3_large", "efficientnet_b0"]])
+def test_run_script_explicit_architectures_resolve_independently(args):
+    r = resolve(*args)
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert r.stdout.split() == [f"ml/training/configs/{a}.yaml" for a in args]
+
+
+def test_run_script_rejects_unknown_architecture_before_preflight():
+    r = resolve("resnet_does_not_exist")
+    assert r.returncode == 2 and "Unknown architecture" in r.stdout

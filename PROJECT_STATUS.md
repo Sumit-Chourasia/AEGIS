@@ -17,7 +17,7 @@ Repo: `~/Desktop/AEGIS` · Updated: 2026-11-21
 - Xcode: app plus unit-test (Swift Testing) and UI-test (XCUITest) targets; shared `AEGIS` scheme.
 
 ## Under development
-- Phase 2 training (`ml/training/`): shared data/model module, `train.py`, identical configs for MobileNetV3-Large and EfficientNet-B0, `run_phase2_training.sh` (Terminal), `verify_runs.py`. Verified on synthetic data only (`ml/tests/test_phase2_training.py`, 6 tests); **no real training run yet**.
+- Phase 2 training (`ml/training/`): shared data/model module, `train.py`, identical configs for MobileNetV3-Large and EfficientNet-B0, `run_phase2_training.sh` (Terminal), `verify_runs.py`. Verified on synthetic data only (`ml/tests/test_phase2_training.py`, 11 tests incl. run-script argument parsing); **no real training run yet**.
 
 ### Running Phase 2 training (Terminal only)
 `cd ~/Desktop/AEGIS && ml/training/run_phase2_training.sh` — pre-flight checks (dataset readable, MPS, source integrity, all ML tests, no overwrite), trains both models, then re-verifies integrity and runs `verify_runs.py`. Outputs go to `ml/models/checkpoints/<run>/` (git-ignored) and `ml/reports/phase2/`.
