@@ -22,3 +22,8 @@ ml/models/checkpoints/
 
 # Exported Core ML packages (regenerable; hashes in ml/models/coreml/export_manifest.json)
 ml/models/coreml/*.mlpackage/
+
+# Generated evaluation outputs kept out of Git (evidence preserved locally)
+ml/reports/phase2/val/
+ml/reports/phase2/test/test_predictions.npz
+ml/reports/phase2/test/error_sheets/
