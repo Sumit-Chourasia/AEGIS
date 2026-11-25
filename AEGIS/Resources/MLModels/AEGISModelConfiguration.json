@@ -1,0 +1,47 @@
+{
+  "architecture": "mobilenet_v3_large",
+  "checkpointSHA256": "6dff081c820b4cf5afe6b38416af3c65010e9b11eae52198d9783f7565bfdf3f",
+  "classes": [
+    "no_crack",
+    "crack"
+  ],
+  "coremlPackageSHA256": "6e7e709c6e8184e1feb8b49ebaed9be918624378ec0d75bdc63c0432a580108f",
+  "decisionThreshold": 0.21,
+  "inputHeight": 224,
+  "inputName": "image",
+  "inputWidth": 224,
+  "intendedUse": "AI-assisted binary crack / no-crack classification of an inspector-selected close-up region of a concrete surface. Every result requires inspector verification.",
+  "labelOutputName": "classLabel",
+  "limitations": [
+    "A logistic regression on grayscale standard deviation alone reaches 97.48% validation accuracy (ROC-AUC 0.9967): a global-contrast shortcut is available in this dataset, and validation cannot show whether either model relies on it. High-contrast non-crack surfaces (joints, stains, shadows, formwork, aggregate) are under-represented.",
+    "Validation labels are noisy: most validation 'false positives' are visible cracks labelled no_crack (3 are confirmed reviewed disagreements); 17 validation images are in the uncertain-label register. Metrics with and without them are recorded.",
+    "Single-campus dataset of 227x227 close-up concrete crops; residual same-surface leakage between splits is possible (DATASET_AUDIT.md section 6). Validation and test metrics are optimistic upper bounds for field use.",
+    "Model scores are softmax outputs. Validation ECE is low but is dominated by easy in-distribution images (98.7% of predictions have confidence >= 0.99); scores are NOT calibrated field probabilities and must not be presented as such.",
+    "Binary crack classification of crops only: no localisation, severity, other defect types or materials.",
+    "No external test set and no physical-device evaluation yet; on-device latency and behaviour are unverified. Dataset commercial-use clearance is pending."
+  ],
+  "modelID": "mobilenet_v3_large_v1",
+  "modelVersion": "mobilenet_v3_large_v1-fp32",
+  "notIntendedFor": [
+    "structural safety assessment",
+    "engineering certification",
+    "crack segmentation or measurement",
+    "defect types other than surface cracks",
+    "materials other than concrete"
+  ],
+  "positiveClass": "crack",
+  "precision": "fp32",
+  "preprocessing": "Inspector-selected square region of the upright photo, resized to 224x224 RGB (whole region, no centre crop); ImageNet normalisation is inside the model.",
+  "probabilitiesOutputName": "classLabel_probs",
+  "resourceName": "mobilenet_v3_large_v1_fp32",
+  "schemaVersion": 1,
+  "scoreInterpretation": "The crack score is the model's softmax output. It is not a calibrated probability of a crack and says nothing about structural safety.",
+  "selectionSHA256": "e1886aa442929c681f402f9fe42c68274ee75b8d9d5c12fd862d9879531c2083",
+  "thresholdPolicy": "robust_f2",
+  "validationSummary": {
+    "f2": 0.9985,
+    "n": 5801,
+    "precision": 0.9966,
+    "recall": 0.999
+  }
+}

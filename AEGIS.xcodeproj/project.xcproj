@@ -44,6 +44,7 @@
         "ENABLE_PREVIEWS": "YES",
         "ENABLE_USER_SELECTED_FILES": "readonly",
         "GENERATE_INFOPLIST_FILE": "YES",
+        "INFOPLIST_KEY_NSCameraUsageDescription": "AEGIS uses the camera to photograph inspection evidence. Photos stay on this device.",
         "INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]": "YES",
         "INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]": "YES",
         "INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]": "YES",
@@ -76,7 +77,9 @@
       "id": "3FD2649A30B1BE1A00F89D25",
       "product": "Products/AEGISTests.xctest",
       "product-type": "bundle.unit-test",
-      "dependencies": [ "AEGIS" ],
+      "dependencies": [
+        "AEGIS",
+      ],
       "build-phases": [
         "compile-sources",
         "frameworks",
@@ -106,7 +109,9 @@
       "id": "3FD264A430B1BE1B00F89D25",
       "product": "Products/AEGISUITests.xctest",
       "product-type": "bundle.ui-testing",
-      "dependencies": [ "AEGIS" ],
+      "dependencies": [
+        "AEGIS",
+      ],
       "build-phases": [
         "compile-sources",
         "frameworks",
@@ -119,7 +124,6 @@
         "IPHONEOS_DEPLOYMENT_TARGET": "17.0",
         "MARKETING_VERSION": "1.0",
         "PRODUCT_BUNDLE_IDENTIFIER": "local.aegis.dev.UITests",
-        "TEST_TARGET_NAME": "AEGIS",
         "PRODUCT_NAME": "$(TARGET_NAME)",
         "SDKROOT": "iphoneos",
         "STRING_CATALOG_GENERATE_SYMBOLS": "NO",
@@ -129,6 +133,7 @@
         "SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY": "YES",
         "SWIFT_VERSION": "6.0",
         "TARGETED_DEVICE_FAMILY": "1,2",
+        "TEST_TARGET_NAME": "AEGIS",
       },
     },
   ],

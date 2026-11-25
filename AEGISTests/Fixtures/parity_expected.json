@@ -1,0 +1,31 @@
+{
+  "coreml_package": "mobilenet_v3_large_v1_fp32.mlpackage",
+  "coreml_package_sha256": "6e7e709c6e8184e1feb8b49ebaed9be918624378ec0d75bdc63c0432a580108f",
+  "note": "Synthetic textures only; scores are the Core ML package outputs from coremltools on macOS.",
+  "cases": [
+    {
+      "file": "parity_0.png",
+      "synthetic_crack_line": false,
+      "expected_crack_score": 1.564423826039274e-07,
+      "png_sha256": "f777de6065b20bde7e55fed75f5c33a7b583bc464c9eea8a345268842004ca78"
+    },
+    {
+      "file": "parity_1.png",
+      "synthetic_crack_line": true,
+      "expected_crack_score": 0.6608452796936035,
+      "png_sha256": "08bbf4241c46eba18440b8ba2e881e6a7365ec2e30625ac6eaf52e5094e5b25f"
+    },
+    {
+      "file": "parity_2.png",
+      "synthetic_crack_line": false,
+      "expected_crack_score": 4.005897125125557e-08,
+      "png_sha256": "886493ea8211480b0a73e5366e9db57a8ce11bbc4caeaa1df31909845b9a6cc5"
+    },
+    {
+      "file": "parity_3.png",
+      "synthetic_crack_line": true,
+      "expected_crack_score": 0.3710680603981018,
+      "png_sha256": "7faf0a1deefbb42b31b8eb65c1885dab79e304d368124c9bd5aca956ce8bbc47"
+    }
+  ]
+}

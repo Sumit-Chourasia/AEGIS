@@ -27,3 +27,6 @@ ml/models/coreml/*.mlpackage/
 ml/reports/phase2/val/
 ml/reports/phase2/test/test_predictions.npz
 ml/reports/phase2/test/error_sheets/
+
+# Core ML package installed into the app (regenerate with ml/export/install_app_model.py)
+AEGIS/Resources/MLModels/*.mlpackage/
