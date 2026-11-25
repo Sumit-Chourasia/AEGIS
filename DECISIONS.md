@@ -32,3 +32,6 @@ The train split is 13,805 crack vs 13,082 no_crack (ratio 1.055), so loss weight
 
 ## D-011: Comparable experiments
 Both architectures share the manifests, the preprocessing (resize the full 227×227 crop to 224×224, ImageNet normalisation), the augmentation (train only), the seed and the hyperparameters; only `arch`/`name` differ (enforced by a test). Early stopping and best-checkpoint selection use validation loss.
+
+## D-012: Selected model — MobileNetV3-Large, FP32 Core ML, threshold 0.21 (2026-11-25)
+Chosen on validation evidence only (`ml/evaluation/selection_config.yaml` → `ml/reports/phase2/selection.json`, reproducible via `select_model.py --check`). Threshold policy "robust F2": each threshold in 0.01–0.99 is scored by its worst F2 within ±0.05, the lowest maximally robust threshold is used (the exact F2 optimum sat on a single image's probability). EfficientNet-B0 was marginally better in-domain but numerically unstable out of distribution (huge logits, batch-size sensitivity, FP16 flips) and more confident on its errors; FP32 matches PyTorch decisions at every grid threshold, FP16 does not. Validation scores are not calibrated field probabilities; the threshold is an engineering operating point, not a certification. The contrast shortcut and label noise limit what validation can show.

@@ -1,0 +1,62 @@
+# Phase 2 model selection — decided on VALIDATION evidence only (the test split is untouched).
+# select_model.py recomputes all evidence from the validation outputs and writes
+# ml/reports/phase2/selection.json deterministically from this file.
+decision_date: "2026-11-25"
+selected:
+  model_run: mobilenet_v3_large_v1
+  precision: fp32
+threshold_policy:
+  name: robust_f2
+  beta: 2.0                 # recall weighted twice as heavily as precision
+  grid: [0.01, 0.99, 0.01]  # start, stop (inclusive), step
+  window: 0.05              # each threshold is scored by its WORST F2 within +/- window
+  tie_break: lowest         # among equally robust thresholds prefer the lower (recall-favouring) one
+  rationale: >-
+    The exact F2 optimum lies on a single image's probability for both models (MobileNetV3:
+    0.256081, coinciding with one crack image at 0.2561), so it is fitted to individual images.
+    Scoring each threshold by its worst F2 within +/-0.05 tolerates small probability shifts
+    (precision format, image resizing, field conditions) and yields a stable operating region.
+error_costs: >-
+  A false negative (a visible crack reported as no crack) can contribute to a missed defect and
+  is the more serious error for an inspection-assistance tool; a false positive costs inspector
+  review time and, if frequent, alert fatigue. F2 encodes this asymmetry. Every AI result in AEGIS
+  is reviewed by the inspector; the threshold is an engineering operating point chosen on this
+  dataset and is NOT structurally, clinically or regulatorily certified.
+rationale:
+  - "EfficientNet-B0 is marginally better on in-domain validation (robust F2 0.99911 vs 0.99836;
+    a difference of a few images, mostly near-invisible cracks or likely label errors). This
+    advantage is not decisive given the shortcut and label-noise caveats below."
+  - "Numerical stability favours MobileNetV3-Large: on out-of-distribution noise EfficientNet-B0
+    produces logits up to 116 (MobileNetV3 3.5), is batch-size-sensitive (|dp| up to 0.05 on CPU,
+    0.26 on MPS vs <=1e-6), and its FP16 Core ML export flips predictions (|dp| up to 1.0).
+    AEGIS will see out-of-distribution inputs in the field (other surfaces, full-photo tiles)."
+  - "Confidence on errors favours MobileNetV3-Large: median confidence on its validation errors is
+    0.780 (13 errors at t=0.21) vs 0.870 for EfficientNet-B0 (9 errors at t=0.17); at the default 0.5
+    it is 0.744 vs 0.919. Its mistakes are less often presented with near-certain scores."
+  - "FP32 is selected over FP16: FP32 Core ML decisions match PyTorch on all 5,801 validation images
+    at every threshold in the 0.01-0.99 grid, while FP16 flips up to 3 decisions (MobileNetV3) or 7
+    (EfficientNet-B0) at some grid thresholds (none at the chosen thresholds). The 16.2 MB size and
+    ~2 ms Mac latency of FP32 are acceptable for an on-device inspection app."
+  - "Latency favours MobileNetV3-Large (Mac M4 Core ML FP32 CPU-only 2.6 ms vs 5.2 ms); sizes are
+    similar (FP32 16.2 vs 15.5 MB). These are Mac measurements, not iPhone measurements."
+  - "Robustness: both are near-invariant to rotation/flip; EfficientNet-B0 is somewhat more stable
+    under blur/JPEG/zoom/contrast in-domain, MobileNetV3-Large degrades less under patch shuffling.
+    Neither result distinguishes real crack recognition from the contrast shortcut."
+limitations:
+  - "A logistic regression on grayscale standard deviation alone reaches 97.48% validation accuracy
+    (ROC-AUC 0.9967): a global-contrast shortcut is available in this dataset, and validation cannot
+    show whether either model relies on it. High-contrast non-crack surfaces (joints, stains,
+    shadows, formwork, aggregate) are under-represented."
+  - "Validation labels are noisy: most validation 'false positives' are visible cracks labelled
+    no_crack (3 are confirmed reviewed disagreements); 17 validation images are in the uncertain-label
+    register. Metrics with and without them are recorded."
+  - "Single-campus dataset of 227x227 close-up concrete crops; residual same-surface leakage between
+    splits is possible (DATASET_AUDIT.md section 6). Validation and test metrics are optimistic upper
+    bounds for field use."
+  - "Model scores are softmax outputs. Validation ECE is low but is dominated by easy in-distribution
+    images (98.7% of predictions have confidence >= 0.99); scores are NOT calibrated field
+    probabilities and must not be presented as such."
+  - "Binary crack classification of crops only: no localisation, severity, other defect types or
+    materials."
+  - "No external test set and no physical-device evaluation yet; on-device latency and behaviour are
+    unverified. Dataset commercial-use clearance is pending."

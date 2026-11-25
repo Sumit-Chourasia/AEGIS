@@ -1,0 +1,618 @@
+{
+  "architecture": "mobilenet_v3_large",
+  "candidates": {
+    "efficientnet_b0_v1": {
+      "confidence_on_errors": {
+        "median": 0.8701035976409912,
+        "n_errors": 9,
+        "n_ge_0.99": 1
+      },
+      "coreml": {
+        "fp16": {
+          "coreml_confusion_at_threshold": {
+            "accuracy": 0.998448543354594,
+            "crack": {
+              "f1": 0.9984602224123182,
+              "f2": 0.99917819476784,
+              "precision": 0.9972658920027341,
+              "recall": 0.999657416923604
+            },
+            "false_negative_rate": 0.00034258307639602604,
+            "false_positive_rate": 0.002775850104094379,
+            "fn": 1,
+            "fp": 8,
+            "n": 5801,
+            "no_crack": {
+              "precision": 0.9996521739130435,
+              "recall": 0.9972241498959056
+            },
+            "threshold": 0.17,
+            "tn": 2874,
+            "tp": 2918
+          },
+          "decision_flips_vs_pytorch_at_threshold": 0,
+          "max_abs_prob_diff": 0.058619216084480286,
+          "max_decision_flips_vs_pytorch_over_grid": 7,
+          "random_input_max_abs_prob_diff": 1.0,
+          "size_mb": 7.88
+        },
+        "fp32": {
+          "coreml_confusion_at_threshold": {
+            "accuracy": 0.998448543354594,
+            "crack": {
+              "f1": 0.9984602224123182,
+              "f2": 0.99917819476784,
+              "precision": 0.9972658920027341,
+              "recall": 0.999657416923604
+            },
+            "false_negative_rate": 0.00034258307639602604,
+            "false_positive_rate": 0.002775850104094379,
+            "fn": 1,
+            "fp": 8,
+            "n": 5801,
+            "no_crack": {
+              "precision": 0.9996521739130435,
+              "recall": 0.9972241498959056
+            },
+            "threshold": 0.17,
+            "tn": 2874,
+            "tp": 2918
+          },
+          "decision_flips_vs_pytorch_at_threshold": 0,
+          "max_abs_prob_diff": 2.0265579223632812e-06,
+          "max_decision_flips_vs_pytorch_over_grid": 0,
+          "random_input_max_abs_prob_diff": 0.000465,
+          "size_mb": 15.47
+        }
+      },
+      "latency_mac_ms": {
+        "coreml_fp16_all_ms": 0.52,
+        "coreml_fp16_cpu_only_ms": 3.74,
+        "coreml_fp32_all_ms": 2.62,
+        "coreml_fp32_cpu_only_ms": 5.22,
+        "pytorch_cpu_ms": 80.46,
+        "pytorch_mps_ms": 7.99
+      },
+      "robustness_fpr_at_threshold": {
+        "blur_1.5": 0.0017349063150589867,
+        "brightness_0.6": 0.003122831367106176,
+        "brightness_1.4": 0.002775850104094379,
+        "contrast_0.6": 0.002081887578070784,
+        "downscale_0.5": 0.0024288688410825814,
+        "grayscale": 0.004510756419153366,
+        "hflip": 0.0034698126301179735,
+        "jpeg_q30": 0.003122831367106176,
+        "patch_shuffle_4": 0.002081887578070784,
+        "patch_shuffle_8": 0.0,
+        "rot180": 0.002775850104094379,
+        "rot270": 0.004163775156141568,
+        "rot90": 0.003122831367106176,
+        "zoom_0.8": 0.0024288688410825814
+      },
+      "robustness_recall_at_threshold": {
+        "blur_1.5": 0.9982870846180198,
+        "brightness_0.6": 0.998972250770812,
+        "brightness_1.4": 0.999657416923604,
+        "contrast_0.6": 0.998972250770812,
+        "downscale_0.5": 0.998972250770812,
+        "grayscale": 0.999314833847208,
+        "hflip": 0.999314833847208,
+        "jpeg_q30": 0.999314833847208,
+        "patch_shuffle_4": 0.9845837615621789,
+        "patch_shuffle_8": 0.38095238095238093,
+        "rot180": 0.999314833847208,
+        "rot270": 0.999314833847208,
+        "rot90": 0.998972250770812,
+        "zoom_0.8": 0.9982870846180198
+      },
+      "threshold": {
+        "exact_f2_argmax_threshold": 0.23727929592132568,
+        "exact_f2_max": 0.99917819476784,
+        "robust_f2": 0.9991097719646648,
+        "stable_plateau": [
+          0.17,
+          0.18
+        ],
+        "threshold": 0.17
+      },
+      "validation_pytorch": {
+        "all": {
+          "accuracy": 0.998448543354594,
+          "crack": {
+            "f1": 0.9984602224123182,
+            "f2": 0.99917819476784,
+            "precision": 0.9972658920027341,
+            "recall": 0.999657416923604
+          },
+          "false_negative_rate": 0.00034258307639602604,
+          "false_positive_rate": 0.002775850104094379,
+          "fn": 1,
+          "fp": 8,
+          "n": 5801,
+          "no_crack": {
+            "precision": 0.9996521739130435,
+            "recall": 0.9972241498959056
+          },
+          "threshold": 0.17,
+          "tn": 2874,
+          "tp": 2918
+        },
+        "at_default_0.5": {
+          "accuracy": 0.9986209274263058,
+          "crack": {
+            "f1": 0.9986306059568641,
+            "f2": 0.9990410302075483,
+            "precision": 0.9979473144030107,
+            "recall": 0.999314833847208
+          },
+          "false_negative_rate": 0.0006851661527920521,
+          "false_positive_rate": 0.002081887578070784,
+          "fn": 2,
+          "fp": 6,
+          "n": 5801,
+          "no_crack": {
+            "precision": 0.9993050729673384,
+            "recall": 0.9979181124219292
+          },
+          "threshold": 0.5,
+          "tn": 2876,
+          "tp": 2917
+        },
+        "uncertain_only": {
+          "accuracy": 0.7058823529411765,
+          "crack": {
+            "f1": 0.8,
+            "f2": 0.8620689655172413,
+            "precision": 0.7142857142857143,
+            "recall": 0.9090909090909091
+          },
+          "false_negative_rate": 0.09090909090909091,
+          "false_positive_rate": 0.6666666666666666,
+          "fn": 1,
+          "fp": 4,
+          "n": 17,
+          "no_crack": {
+            "precision": 0.6666666666666666,
+            "recall": 0.3333333333333333
+          },
+          "threshold": 0.17,
+          "tn": 2,
+          "tp": 10
+        },
+        "without_uncertain_labels": {
+          "accuracy": 0.9993084370677732,
+          "crack": {
+            "f1": 0.9993127147766323,
+            "f2": 0.9997249724972498,
+            "precision": 0.9986263736263736,
+            "recall": 1.0
+          },
+          "false_negative_rate": 0.0,
+          "false_positive_rate": 0.0013908205841446453,
+          "fn": 0,
+          "fp": 4,
+          "n": 5784,
+          "no_crack": {
+            "precision": 1.0,
+            "recall": 0.9986091794158554
+          },
+          "threshold": 0.17,
+          "tn": 2872,
+          "tp": 2908
+        }
+      }
+    },
+    "mobilenet_v3_large_v1": {
+      "confidence_on_errors": {
+        "median": 0.7802897095680237,
+        "n_errors": 13,
+        "n_ge_0.99": 2
+      },
+      "coreml": {
+        "fp16": {
+          "coreml_confusion_at_threshold": {
+            "accuracy": 0.9977590070677469,
+            "crack": {
+              "f1": 0.997775876817793,
+              "f2": 0.9984933570743734,
+              "precision": 0.9965823650034177,
+              "recall": 0.998972250770812
+            },
+            "false_negative_rate": 0.0010277492291880781,
+            "false_positive_rate": 0.0034698126301179735,
+            "fn": 3,
+            "fp": 10,
+            "n": 5801,
+            "no_crack": {
+              "precision": 0.9989565217391304,
+              "recall": 0.9965301873698821
+            },
+            "threshold": 0.21,
+            "tn": 2872,
+            "tp": 2916
+          },
+          "decision_flips_vs_pytorch_at_threshold": 0,
+          "max_abs_prob_diff": 0.014028847217559814,
+          "max_decision_flips_vs_pytorch_over_grid": 3,
+          "random_input_max_abs_prob_diff": 0.000964,
+          "size_mb": 8.24
+        },
+        "fp32": {
+          "coreml_confusion_at_threshold": {
+            "accuracy": 0.9977590070677469,
+            "crack": {
+              "f1": 0.997775876817793,
+              "f2": 0.9984933570743734,
+              "precision": 0.9965823650034177,
+              "recall": 0.998972250770812
+            },
+            "false_negative_rate": 0.0010277492291880781,
+            "false_positive_rate": 0.0034698126301179735,
+            "fn": 3,
+            "fp": 10,
+            "n": 5801,
+            "no_crack": {
+              "precision": 0.9989565217391304,
+              "recall": 0.9965301873698821
+            },
+            "threshold": 0.21,
+            "tn": 2872,
+            "tp": 2916
+          },
+          "decision_flips_vs_pytorch_at_threshold": 0,
+          "max_abs_prob_diff": 3.993511199951172e-06,
+          "max_decision_flips_vs_pytorch_over_grid": 0,
+          "random_input_max_abs_prob_diff": 0.0,
+          "size_mb": 16.22
+        }
+      },
+      "latency_mac_ms": {
+        "coreml_fp16_all_ms": 0.42,
+        "coreml_fp16_cpu_only_ms": 1.8,
+        "coreml_fp32_all_ms": 2.02,
+        "coreml_fp32_cpu_only_ms": 2.6,
+        "pytorch_cpu_ms": 38.38,
+        "pytorch_mps_ms": 6.23
+      },
+      "robustness_fpr_at_threshold": {
+        "blur_1.5": 0.0006939625260235947,
+        "brightness_0.6": 0.00659264399722415,
+        "brightness_1.4": 0.0017349063150589867,
+        "contrast_0.6": 0.002081887578070784,
+        "downscale_0.5": 0.0017349063150589867,
+        "grayscale": 0.005898681471200555,
+        "hflip": 0.002775850104094379,
+        "jpeg_q30": 0.002081887578070784,
+        "patch_shuffle_4": 0.0024288688410825814,
+        "patch_shuffle_8": 0.00034698126301179735,
+        "rot180": 0.003122831367106176,
+        "rot270": 0.004510756419153366,
+        "rot90": 0.003122831367106176,
+        "zoom_0.8": 0.002081887578070784
+      },
+      "robustness_recall_at_threshold": {
+        "blur_1.5": 0.9962315861596437,
+        "brightness_0.6": 0.998972250770812,
+        "brightness_1.4": 0.9969167523124358,
+        "contrast_0.6": 0.9976019184652278,
+        "downscale_0.5": 0.9969167523124358,
+        "grayscale": 0.998972250770812,
+        "hflip": 0.9986296676944159,
+        "jpeg_q30": 0.9969167523124358,
+        "patch_shuffle_4": 0.9924631723192874,
+        "patch_shuffle_8": 0.8759849263446385,
+        "rot180": 0.998972250770812,
+        "rot270": 0.998972250770812,
+        "rot90": 0.998972250770812,
+        "zoom_0.8": 0.9972593353888318
+      },
+      "threshold": {
+        "exact_f2_argmax_threshold": 0.2560805678367615,
+        "exact_f2_max": 0.9986301369863013,
+        "robust_f2": 0.9983566146261298,
+        "stable_plateau": [
+          0.21,
+          0.24
+        ],
+        "threshold": 0.21
+      },
+      "validation_pytorch": {
+        "all": {
+          "accuracy": 0.9977590070677469,
+          "crack": {
+            "f1": 0.997775876817793,
+            "f2": 0.9984933570743734,
+            "precision": 0.9965823650034177,
+            "recall": 0.998972250770812
+          },
+          "false_negative_rate": 0.0010277492291880781,
+          "false_positive_rate": 0.0034698126301179735,
+          "fn": 3,
+          "fp": 10,
+          "n": 5801,
+          "no_crack": {
+            "precision": 0.9989565217391304,
+            "recall": 0.9965301873698821
+          },
+          "threshold": 0.21,
+          "tn": 2872,
+          "tp": 2916
+        },
+        "at_default_0.5": {
+          "accuracy": 0.9977590070677469,
+          "crack": {
+            "f1": 0.9977720651242503,
+            "f2": 0.997464364035088,
+            "precision": 0.9982853223593965,
+            "recall": 0.9972593353888318
+          },
+          "false_negative_rate": 0.0027406646111682084,
+          "false_positive_rate": 0.0017349063150589867,
+          "fn": 8,
+          "fp": 5,
+          "n": 5801,
+          "no_crack": {
+            "precision": 0.9972270363951473,
+            "recall": 0.998265093684941
+          },
+          "threshold": 0.5,
+          "tn": 2877,
+          "tp": 2911
+        },
+        "uncertain_only": {
+          "accuracy": 0.6470588235294118,
+          "crack": {
+            "f1": 0.7692307692307692,
+            "f2": 0.8474576271186439,
+            "precision": 0.6666666666666666,
+            "recall": 0.9090909090909091
+          },
+          "false_negative_rate": 0.09090909090909091,
+          "false_positive_rate": 0.8333333333333334,
+          "fn": 1,
+          "fp": 5,
+          "n": 17,
+          "no_crack": {
+            "precision": 0.5,
+            "recall": 0.16666666666666666
+          },
+          "threshold": 0.21,
+          "tn": 1,
+          "tp": 10
+        },
+        "without_uncertain_labels": {
+          "accuracy": 0.998789764868603,
+          "crack": {
+            "f1": 0.9987970441656642,
+            "f2": 0.9991060991542323,
+            "precision": 0.998282377189969,
+            "recall": 0.9993122420907841
+          },
+          "false_negative_rate": 0.000687757909215956,
+          "false_positive_rate": 0.0017385257301808068,
+          "fn": 2,
+          "fp": 5,
+          "n": 5784,
+          "no_crack": {
+            "precision": 0.9993038635572572,
+            "recall": 0.9982614742698191
+          },
+          "threshold": 0.21,
+          "tn": 2871,
+          "tp": 2906
+        }
+      }
+    }
+  },
+  "coreml_package": "mobilenet_v3_large_v1_fp32.mlpackage",
+  "decision_date": "2026-11-25",
+  "decision_threshold": 0.21,
+  "error_costs": "A false negative (a visible crack reported as no crack) can contribute to a missed defect and is the more serious error for an inspection-assistance tool; a false positive costs inspector review time and, if frequent, alert fatigue. F2 encodes this asymmetry. Every AI result in AEGIS is reviewed by the inspector; the threshold is an engineering operating point chosen on this dataset and is NOT structurally, clinically or regulatorily certified.",
+  "limitations": [
+    "A logistic regression on grayscale standard deviation alone reaches 97.48% validation accuracy (ROC-AUC 0.9967): a global-contrast shortcut is available in this dataset, and validation cannot show whether either model relies on it. High-contrast non-crack surfaces (joints, stains, shadows, formwork, aggregate) are under-represented.",
+    "Validation labels are noisy: most validation 'false positives' are visible cracks labelled no_crack (3 are confirmed reviewed disagreements); 17 validation images are in the uncertain-label register. Metrics with and without them are recorded.",
+    "Single-campus dataset of 227x227 close-up concrete crops; residual same-surface leakage between splits is possible (DATASET_AUDIT.md section 6). Validation and test metrics are optimistic upper bounds for field use.",
+    "Model scores are softmax outputs. Validation ECE is low but is dominated by easy in-distribution images (98.7% of predictions have confidence >= 0.99); scores are NOT calibrated field probabilities and must not be presented as such.",
+    "Binary crack classification of crops only: no localisation, severity, other defect types or materials.",
+    "No external test set and no physical-device evaluation yet; on-device latency and behaviour are unverified. Dataset commercial-use clearance is pending."
+  ],
+  "model_run": "mobilenet_v3_large_v1",
+  "model_version": "mobilenet_v3_large_v1-fp32",
+  "precision": "fp32",
+  "rationale": [
+    "EfficientNet-B0 is marginally better on in-domain validation (robust F2 0.99911 vs 0.99836; a difference of a few images, mostly near-invisible cracks or likely label errors). This advantage is not decisive given the shortcut and label-noise caveats below.",
+    "Numerical stability favours MobileNetV3-Large: on out-of-distribution noise EfficientNet-B0 produces logits up to 116 (MobileNetV3 3.5), is batch-size-sensitive (|dp| up to 0.05 on CPU, 0.26 on MPS vs <=1e-6), and its FP16 Core ML export flips predictions (|dp| up to 1.0). AEGIS will see out-of-distribution inputs in the field (other surfaces, full-photo tiles).",
+    "Confidence on errors favours MobileNetV3-Large: median confidence on its validation errors is 0.780 (13 errors at t=0.21) vs 0.870 for EfficientNet-B0 (9 errors at t=0.17); at the default 0.5 it is 0.744 vs 0.919. Its mistakes are less often presented with near-certain scores.",
+    "FP32 is selected over FP16: FP32 Core ML decisions match PyTorch on all 5,801 validation images at every threshold in the 0.01-0.99 grid, while FP16 flips up to 3 decisions (MobileNetV3) or 7 (EfficientNet-B0) at some grid thresholds (none at the chosen thresholds). The 16.2 MB size and ~2 ms Mac latency of FP32 are acceptable for an on-device inspection app.",
+    "Latency favours MobileNetV3-Large (Mac M4 Core ML FP32 CPU-only 2.6 ms vs 5.2 ms); sizes are similar (FP32 16.2 vs 15.5 MB). These are Mac measurements, not iPhone measurements.",
+    "Robustness: both are near-invariant to rotation/flip; EfficientNet-B0 is somewhat more stable under blur/JPEG/zoom/contrast in-domain, MobileNetV3-Large degrades less under patch shuffling. Neither result distinguishes real crack recognition from the contrast shortcut."
+  ],
+  "schema_version": 1,
+  "selected_metrics_validation": {
+    "coreml_package_all": {
+      "accuracy": 0.9977590070677469,
+      "crack": {
+        "f1": 0.997775876817793,
+        "f2": 0.9984933570743734,
+        "precision": 0.9965823650034177,
+        "recall": 0.998972250770812
+      },
+      "false_negative_rate": 0.0010277492291880781,
+      "false_positive_rate": 0.0034698126301179735,
+      "fn": 3,
+      "fp": 10,
+      "n": 5801,
+      "no_crack": {
+        "precision": 0.9989565217391304,
+        "recall": 0.9965301873698821
+      },
+      "threshold": 0.21,
+      "tn": 2872,
+      "tp": 2916
+    },
+    "pytorch_all": {
+      "accuracy": 0.9977590070677469,
+      "crack": {
+        "f1": 0.997775876817793,
+        "f2": 0.9984933570743734,
+        "precision": 0.9965823650034177,
+        "recall": 0.998972250770812
+      },
+      "false_negative_rate": 0.0010277492291880781,
+      "false_positive_rate": 0.0034698126301179735,
+      "fn": 3,
+      "fp": 10,
+      "n": 5801,
+      "no_crack": {
+        "precision": 0.9989565217391304,
+        "recall": 0.9965301873698821
+      },
+      "threshold": 0.21,
+      "tn": 2872,
+      "tp": 2916
+    },
+    "pytorch_without_uncertain_labels": {
+      "accuracy": 0.998789764868603,
+      "crack": {
+        "f1": 0.9987970441656642,
+        "f2": 0.9991060991542323,
+        "precision": 0.998282377189969,
+        "recall": 0.9993122420907841
+      },
+      "false_negative_rate": 0.000687757909215956,
+      "false_positive_rate": 0.0017385257301808068,
+      "fn": 2,
+      "fp": 5,
+      "n": 5784,
+      "no_crack": {
+        "precision": 0.9993038635572572,
+        "recall": 0.9982614742698191
+      },
+      "threshold": 0.21,
+      "tn": 2871,
+      "tp": 2906
+    }
+  },
+  "statistics_baseline": {
+    "all_stats": {
+      "features": [
+        "mean_r",
+        "mean_g",
+        "mean_b",
+        "std_r",
+        "std_g",
+        "std_b",
+        "grey_std",
+        "dark_frac",
+        "gx_mean",
+        "gy_mean",
+        "gx_p99",
+        "gy_p99",
+        "grey_min",
+        "grey_p1"
+      ],
+      "val_accuracy": 0.9950008619203585,
+      "val_roc_auc": 0.9998191988691192
+    },
+    "colour_mean_only": {
+      "features": [
+        "mean_r",
+        "mean_g",
+        "mean_b"
+      ],
+      "val_accuracy": 0.6443716600586106,
+      "val_roc_auc": 0.6959414722608748
+    },
+    "std_only": {
+      "features": [
+        "grey_std"
+      ],
+      "val_accuracy": 0.974831925530081,
+      "val_roc_auc": 0.9967233509712503
+    }
+  },
+  "test_set_used_for_selection": false,
+  "threshold_policy": {
+    "beta": 2.0,
+    "grid": [
+      0.01,
+      0.99,
+      0.01
+    ],
+    "name": "robust_f2",
+    "rationale": "The exact F2 optimum lies on a single image's probability for both models (MobileNetV3: 0.256081, coinciding with one crack image at 0.2561), so it is fitted to individual images. Scoring each threshold by its worst F2 within +/-0.05 tolerates small probability shifts (precision format, image resizing, field conditions) and yields a stable operating region.",
+    "tie_break": "lowest",
+    "window": 0.05
+  },
+  "traceability": {
+    "checkpoint": {
+      "config_sha256": "e92a26358a5d52b14de62fd95448040ad9035e1925c35214c1f1e0396cef6255",
+      "path": "ml/models/checkpoints/mobilenet_v3_large_v1/best.pt",
+      "sha256": "6dff081c820b4cf5afe6b38416af3c65010e9b11eae52198d9783f7565bfdf3f",
+      "training_commit": "da31f23ba75794db9928f9e669891c398fd2880f"
+    },
+    "coreml_package": {
+      "export_git_commit": "da31f23ba75794db9928f9e669891c398fd2880f",
+      "path": "ml/models/coreml/mobilenet_v3_large_v1_fp32.mlpackage",
+      "sha256": "6e7e709c6e8184e1feb8b49ebaed9be918624378ec0d75bdc63c0432a580108f"
+    },
+    "latency_json_sha256": "bca82877b66cd7ce4ea72a4fa7b7d79092e246be1a8239ef58e8d6b79a2633cd",
+    "select_model_py_sha256": "5b067accd39f4f9e22253a0c78b826352c18b85bcd42b41ec95489b1ba88991d",
+    "selection_config_sha256": "31921c4bf20dc9a663382bcbf731d9d1be0fb1a55dadc2d50b152ee2ed63f1d9",
+    "uncertain_labels_sha256": "4b71b0e9747c43eeb2c7e57b1f8b8123640ba93c0bbb2a3cc905a69a854af055",
+    "validation_eval_fingerprint": {
+      "classes": [
+        "no_crack",
+        "crack"
+      ],
+      "code_sha256": {
+        "aegis_ml.py": "a3e4a03ff68c02ac3d3debcd137d62ef287ed273ce428042be855e3adb7c8ecb",
+        "common.py": "c6e91ea2b615f5c9223a7b5f786a6da08b693488feccd29ea4536b70d0d9d30c",
+        "evaluate_val.py": "8f2e6c5ab9e78a07e60d40e34cda4cb4bcb689b9564b2382a2f46aa0948352f8",
+        "phase1.yaml": "3421570a0594b6e95a485d1e1c39748a21daba53b6fb8ef51aa6915dd0e16dbf",
+        "review_sheets.py": "205a91c8aa2fd426a5c9234122c04a4886079f25012c7dbb825038b2b9e37029"
+      },
+      "eval_transform": "Compose(\n    Resize(size=(224, 224), interpolation=bilinear, max_size=None, antialias=True)\n    ToTensor()\n    Normalize(mean=(0.485, 0.456, 0.406), std=(0.229, 0.224, 0.225))\n)",
+      "eval_version": "val-eval-2",
+      "file_index_sha256": "a2df573f1fa421c5dd44ce6fdf41302aa66d2d973e9f3c77b93b3f8c5a859c54",
+      "image_ids_sha256": "ad3641394108aab181e390dee5f6938478748db9506c5e22c0961937dad98f04",
+      "input_size": 224,
+      "limit": null,
+      "manifest_sha256": "b9fddde616cceaa56bc116e9e410cb00d1a6a6be4db4951fde439ef01bf9ba40",
+      "n_rows": 5801,
+      "parity_preprocessing": "PIL bilinear resize 227->224, uint8 RGB; torch: /255, ImageNet mean/std; Core ML: same uint8 image",
+      "split": "val",
+      "torch": "2.15.0",
+      "variants": [
+        "base",
+        "rot90",
+        "rot180",
+        "rot270",
+        "hflip",
+        "brightness_0.6",
+        "brightness_1.4",
+        "contrast_0.6",
+        "grayscale",
+        "blur_1.5",
+        "jpeg_q30",
+        "downscale_0.5",
+        "zoom_0.8",
+        "patch_shuffle_4",
+        "patch_shuffle_8"
+      ]
+    },
+    "validation_manifest": {
+      "n_val": 5801,
+      "path": "ml/datasets/manifests/split_manifest.csv",
+      "sha256": "b9fddde616cceaa56bc116e9e410cb00d1a6a6be4db4951fde439ef01bf9ba40",
+      "val_image_ids_sha256": "ad3641394108aab181e390dee5f6938478748db9506c5e22c0961937dad98f04"
+    },
+    "validation_outputs_sha256": {
+      "parity_efficientnet_b0_v1_fp16.npz": "3aa0823212eefbb92b82a2fad05b0a566f77fd9e084744d9568a761e0a2ce30e",
+      "parity_efficientnet_b0_v1_fp32.npz": "3eba1b35486da7876a0f5a7478ea3f0e2ae6beaf5de0427d76d837d226933e12",
+      "parity_mobilenet_v3_large_v1_fp16.npz": "71d8ac6ed76c94390aa143fa66f60c20a5ad13202b8a05cefd6aeb363513fc45",
+      "parity_mobilenet_v3_large_v1_fp32.npz": "9b014666f50d089a816f5d78430d96fd6ae0f939721d4bc643f8c36bdc51a9ab",
+      "predictions.npz": "88d787211cd156613cd2304a35ea621317d806294af2082b114c99dd8217c068"
+    }
+  }
+}

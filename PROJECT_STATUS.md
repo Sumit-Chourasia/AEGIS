@@ -8,6 +8,7 @@ Repo: `~/Desktop/AEGIS` · Updated: 2026-11-21
 | 1 Dataset cleaning & preparation | Complete — migrated from `~/Developer/AEGIS`, re-verified here |
 | Project configuration (iOS 17, iPhone/iPad, Swift 6, test targets) | Complete |
 | 2 Model training & evaluation | Training **done** (both models, Terminal, 2026-11-23); validation evaluation scripts ready — **awaiting Terminal run** (`ml/evaluation/run_phase2_eval.sh val`) |
+| Model selection (validation only) | **Done** — MobileNetV3-Large FP32 Core ML, threshold 0.21 (`ml/reports/phase2/selection.json`); test evaluation **not yet run** |
 | 3 Core ML export | Both candidates exported (fp32/fp16) via `torch.export` with coremltools 9.0 + torch 2.15 — **no downgrade needed**; real-image parity pending the validation run |
 | 3–13 | Not started |
 
