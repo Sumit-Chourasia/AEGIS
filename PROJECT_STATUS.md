@@ -29,6 +29,8 @@ Repo: `~/Desktop/AEGIS` · Updated: 2026-11-21
 ## Phase 2 results so far
 - MobileNetV3-Large: best epoch 2/6, val loss 0.0071, 25.7 min. EfficientNet-B0: best epoch 5/9, val loss 0.0053, 92.4 min (`ml/reports/phase2/training_runs.json`).
 - Core ML random-input parity: MobileNetV3 fp32 1e-7, fp16 1e-3; EfficientNet fp32 5e-4, **fp16 up to 1.0** (logits up to 116 on noise — overconfident out of distribution).
+- Validation evaluation: first Terminal run stalled (480-image forward passes with both models resident → 12.9 GB MPS > 11.8 GB recommended max → swapping). Rewritten as staged, fingerprinted, resumable, memory-bounded evaluation (chunks of 64, one model at a time); synthetic measurement: peak MPS 3.6 GB, ~24/18 img/s (MobileNetV3/EfficientNet, all 15 variants). **Full run still pending** (`ml/evaluation/run_phase2_eval.sh val`).
+- EfficientNet-B0 is numerically batch-size-sensitive on out-of-distribution noise (Δp up to 0.05 CPU / 0.26 MPS; MobileNetV3 ≤ 1e-6); both are batch-invariant on in-domain inputs. Forward batch sizes are recorded per stage.
 - Mac latency (not iPhone): Core ML fp16 all-units 0.42 ms (MobileNetV3) vs 0.52 ms (EfficientNet); CPU-only fp32 2.6 vs 5.2 ms (`ml/reports/phase2/latency.json`).
 
 ## Blockers / open issues

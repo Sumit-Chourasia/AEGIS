@@ -11,7 +11,7 @@ STAGE="${1:-}"
 git diff --quiet HEAD -- ml || { echo "Uncommitted changes under ml/; commit first."; exit 1; }
 $PY -I ml/preprocessing/source_integrity.py verify "$RAW" ml/datasets/source_fingerprint.csv
 if [[ $STAGE == val ]]; then
-  [[ ! -e ml/reports/phase2/val/predictions.npz ]] || { echo "Validation predictions already exist."; exit 1; }
+  # Resumable: completed stages are reused only if their fingerprints match; a mismatch stops the run.
   caffeinate -i $PY -I -W ignore ml/evaluation/evaluate_val.py
 else
   caffeinate -i $PY -I -W ignore ml/evaluation/final_test.py
