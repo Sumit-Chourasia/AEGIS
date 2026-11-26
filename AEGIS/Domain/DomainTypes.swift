@@ -97,3 +97,39 @@ nonisolated enum Severity: String, Codable, CaseIterable, Identifiable, Sendable
 
     var isHighPriority: Bool { self == .high || self == .critical }
 }
+
+/// Where an observation stands, derived from its stored AI result and verification (never stored).
+nonisolated enum ObservationStatus: String, CaseIterable, Identifiable, Sendable {
+    /// Has an AI result but no inspector verification yet.
+    case awaitingVerification
+    /// The inspector classified the region as a crack (agreeing with or overruling the AI).
+    case verifiedCrack
+    /// The AI reported a crack and the inspector classified the region as no crack.
+    case rejectedAI
+    /// The inspector agreed with a "no crack" AI result, or there is no AI result to verify.
+    case otherResolved
+    /// Never verified, in an inspection completed before completion required verification.
+    case closedUnverified
+
+    var id: String { rawValue }
+
+    var displayName: String {
+        switch self {
+        case .awaitingVerification: "Awaiting verification"
+        case .verifiedCrack: "Verified crack"
+        case .rejectedAI: "AI crack rejected"
+        case .otherResolved: "Verified no crack"
+        case .closedUnverified: "Closed without verification"
+        }
+    }
+
+    var systemImage: String {
+        switch self {
+        case .awaitingVerification: "person.crop.circle.badge.questionmark"
+        case .verifiedCrack: "exclamationmark.triangle"
+        case .rejectedAI: "xmark.circle"
+        case .otherResolved: "checkmark.circle"
+        case .closedUnverified: "questionmark.folder"
+        }
+    }
+}

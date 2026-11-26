@@ -1,0 +1,148 @@
+{
+  "coreml_package": "mobilenet_v3_large_v1_fp32.mlpackage",
+  "coreml_package_sha256": "6e7e709c6e8184e1feb8b49ebaed9be918624378ec0d75bdc63c0432a580108f",
+  "reference_pipeline": "upright RGB -> crop square region -> PIL Image.resize((224, 224), BILINEAR) -> uint8 RGB -> Core ML",
+  "note": "Synthetic image only; scores are the Core ML package outputs from coremltools on macOS.",
+  "photo": "prep_photo.png",
+  "photo_width": 1024,
+  "photo_height": 768,
+  "photo_sha256": "51f146386949a01ea7ea8448938b46563f4879fa151dd693d4439388a5100f67",
+  "exif_photo": "prep_photo_exif6.jpg",
+  "exif_orientation": 6,
+  "pil_jpeg_upright_mean_abs_error": 1.0703756544325087,
+  "pil_jpeg_upright_max_abs_error": 21,
+  "cases": [
+    {
+      "reference": "prep_ref_0.png",
+      "x": 0,
+      "y": 0,
+      "side": 768,
+      "expected_crack_score": 0.2325439602136612,
+      "png_sha256": "31bb499e1ff1165a7f3c90b0f1352beea2d9426ef1b1c353b6c97a99da69e433"
+    },
+    {
+      "reference": "prep_ref_1.png",
+      "x": 300,
+      "y": 100,
+      "side": 600,
+      "expected_crack_score": 0.22091515362262726,
+      "png_sha256": "0c4f5462869f34e4a29a89f7bc898c6530488ac5a87343339ce69c3259232df6"
+    },
+    {
+      "reference": "prep_ref_2.png",
+      "x": 123,
+      "y": 77,
+      "side": 333,
+      "expected_crack_score": 0.06094337999820709,
+      "png_sha256": "a85a4d810415bf836ee1cc3fdc610d3106fb6f794376ccaa4142b4d4e34dff95"
+    },
+    {
+      "reference": "prep_ref_3.png",
+      "x": 500,
+      "y": 300,
+      "side": 224,
+      "expected_crack_score": 0.925382673740387,
+      "png_sha256": "6e00be846e6807bc91928bb83a9df8b7ac85965e4052d9538632f53f1105227a"
+    },
+    {
+      "reference": "prep_ref_4.png",
+      "x": 700,
+      "y": 400,
+      "side": 112,
+      "expected_crack_score": 0.007766093127429485,
+      "png_sha256": "03df531984b8dbfde205e1dfd31b7c2fe8b5ef65ef306e3fb1edda1c8b4b00b6"
+    },
+    {
+      "reference": "prep_ref_5.png",
+      "x": 40,
+      "y": 600,
+      "side": 50,
+      "expected_crack_score": 0.008370707742869854,
+      "png_sha256": "60c7449ed581658707490f7c3358bfe037eaba963f0aa2cf9bcaa744a036bacf"
+    },
+    {
+      "reference": "prep_ref_6.png",
+      "x": 790,
+      "y": 23,
+      "side": 225,
+      "expected_crack_score": 0.03090006485581398,
+      "png_sha256": "cd6418345b20146973f920baf05abc400a4e22890d585c6f34e1faeee7ce08b3"
+    },
+    {
+      "reference": "prep_ref_7.png",
+      "x": 402,
+      "y": 515,
+      "side": 227,
+      "expected_crack_score": 0.006950377952307463,
+      "png_sha256": "2ecc92a0bf3bddd66275f00a89c9c935817b9904b10fcb5ff465ff3df5e75ed3"
+    }
+  ],
+  "rects": [
+    {
+      "reference": "prep_rect_0.png",
+      "x": 100,
+      "y": 50,
+      "width": 300,
+      "height": 200,
+      "expected_crack_score": 0.7413639426231384
+    },
+    {
+      "reference": "prep_rect_1.png",
+      "x": 600,
+      "y": 200,
+      "width": 150,
+      "height": 400,
+      "expected_crack_score": 0.16147921979427338
+    },
+    {
+      "reference": "prep_rect_2.png",
+      "x": 900,
+      "y": 0,
+      "width": 100,
+      "height": 700,
+      "expected_crack_score": 0.001958207692950964
+    }
+  ],
+  "orientation_base": "prep_orient_base.png",
+  "orientations": [
+    {
+      "file": "prep_orient_1.tif",
+      "orientation": 1
+    },
+    {
+      "file": "prep_orient_2.tif",
+      "orientation": 2
+    },
+    {
+      "file": "prep_orient_3.tif",
+      "orientation": 3
+    },
+    {
+      "file": "prep_orient_4.tif",
+      "orientation": 4
+    },
+    {
+      "file": "prep_orient_5.tif",
+      "orientation": 5
+    },
+    {
+      "file": "prep_orient_6.tif",
+      "orientation": 6
+    },
+    {
+      "file": "prep_orient_7.tif",
+      "orientation": 7
+    },
+    {
+      "file": "prep_orient_8.tif",
+      "orientation": 8
+    }
+  ],
+  "jpeg_region": {
+    "reference": "prep_jpeg_region.png",
+    "x": 600,
+    "y": 120,
+    "side": 300,
+    "expected_crack_score": 0.21817466616630554
+  }
+}

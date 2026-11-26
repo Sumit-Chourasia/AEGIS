@@ -39,14 +39,11 @@ struct InspectionRow: View {
     var showsAsset = true
 
     var body: some View {
-        VStack(alignment: .leading, spacing: AEGISSpacing.xxs) {
-            HStack {
-                Text(inspection.title).font(AEGISFont.sectionTitle)
-                Spacer()
-                StatusBadge(text: inspection.status.displayName,
-                            systemImage: inspection.status == .inProgress ? "clock" : "checkmark.seal",
-                            tint: inspection.status == .inProgress ? AEGISColor.pending : AEGISColor.verified)
-            }
+        VStack(alignment: .leading, spacing: AEGISSpacing.xs) {
+            Text(inspection.title).font(AEGISFont.sectionTitle)
+            StatusBadge(text: inspection.status.displayName,
+                        systemImage: inspection.status == .inProgress ? "clock" : "checkmark.seal",
+                        tint: inspection.status == .inProgress ? AEGISColor.pending : AEGISColor.verified)
             Text([showsAsset ? inspection.asset?.name : nil,
                   inspection.startedAt.formatted(date: .abbreviated, time: .shortened),
                   "\(inspection.evidence.count) evidence"].compactMap { $0 }.joined(separator: " · "))
@@ -105,6 +102,7 @@ struct InspectionDetailView: View {
     @Environment(\.modelContext) private var context
     @State private var notes = ""
     @State private var pickerItem: PhotosPickerItem?
+    @State private var showingPhotoPicker = false
     @State private var showingCamera = false
     @State private var capture: CapturedPhoto?
     @State private var confirmComplete = false
@@ -117,11 +115,15 @@ struct InspectionDetailView: View {
             Section {
                 LabeledContent("Asset", value: inspection.asset?.name ?? "—")
                 LabeledContent("Inspector", value: inspection.inspectorName)
+                    .accessibilityIdentifier("inspectionInspectorValue")
                 LabeledContent("Started", value: inspection.startedAt.formatted(date: .abbreviated, time: .shortened))
                 if let completed = inspection.completedAt {
                     LabeledContent("Completed", value: completed.formatted(date: .abbreviated, time: .shortened))
                 }
-                LabeledContent("Status") {
+                HStack {
+                    Text("Status")
+                        .alignmentGuide(.listRowSeparatorLeading) { _ in 0 }
+                    Spacer()
                     StatusBadge(text: inspection.status.displayName,
                                 systemImage: editable ? "clock" : "checkmark.seal",
                                 tint: editable ? AEGISColor.pending : AEGISColor.verified)
@@ -152,9 +154,36 @@ struct InspectionDetailView: View {
             }
             if let errorMessage { Section { Text(errorMessage).foregroundStyle(.red) } }
             if editable {
+                let pending = inspection.evidenceAwaitingVerification
+                if !pending.isEmpty {
+                    Section {
+                        ForEach(pending) { item in
+                            NavigationLink(value: item) { EvidenceRow(evidence: item) }
+                                .accessibilityIdentifier("pendingEvidenceRow")
+                        }
+                    } header: {
+                        Label("Needs verification", systemImage: ObservationStatus.awaitingVerification.systemImage)
+                    } footer: {
+                        Text("^[\(pending.count) observation](inflect: true) still awaiting verification. Open each one and choose Verify before completing the inspection.")
+                            .accessibilityIdentifier("pendingVerificationFooter")
+                    }
+                }
                 Section {
                     Button("Complete Inspection", role: .destructive) { confirmComplete = true }
+                        .disabled(!pending.isEmpty)
                         .accessibilityIdentifier("completeInspectionButton")
+                        // Attached to the button so the dialog (a popover where space allows) points at it.
+                        .confirmationDialog("Complete this inspection?", isPresented: $confirmComplete, titleVisibility: .visible) {
+                            Button("Complete Inspection", role: .destructive) {
+                                do { try SwiftDataInspectionRepository(context: context).complete(inspection) }
+                                catch { errorMessage = error.localizedDescription }
+                            }
+                            Button("Cancel", role: .cancel) {}
+                        } message: {
+                            Text("A completed inspection is read-only. Evidence and verifications can no longer be changed.")
+                        }
+                } footer: {
+                    if !pending.isEmpty { Text("Available once every observation is verified.") }
                 }
             }
         }
@@ -165,7 +194,9 @@ struct InspectionDetailView: View {
                     Menu {
                         Button { showingCamera = true } label: { Label("Take Photo", systemImage: "camera") }
                             .disabled(!CameraPicker.isAvailable)
-                        PhotosPicker(selection: $pickerItem, matching: .images) {
+                        // A PhotosPicker inside a Menu is dismissed with the menu, so the menu
+                        // item only sets a flag and the picker is presented by the view.
+                        Button { showingPhotoPicker = true } label: {
                             Label("Choose from Photos", systemImage: "photo.on.rectangle")
                         }
                     } label: {
@@ -176,6 +207,7 @@ struct InspectionDetailView: View {
             }
         }
         .onAppear { notes = inspection.notes }
+        .photosPicker(isPresented: $showingPhotoPicker, selection: $pickerItem, matching: .images)
         .onChange(of: pickerItem) { _, item in
             guard let item else { return }
             Task { await loadPickedPhoto(item) }
@@ -191,14 +223,6 @@ struct InspectionDetailView: View {
             NavigationStack { EvidenceCaptureFlow(inspection: inspection, photo: photo) }
                 .interactiveDismissDisabled()
         }
-        .confirmationDialog("Complete this inspection?", isPresented: $confirmComplete, titleVisibility: .visible) {
-            Button("Complete Inspection", role: .destructive) {
-                do { try SwiftDataInspectionRepository(context: context).complete(inspection) }
-                catch { errorMessage = error.localizedDescription }
-            }
-        } message: {
-            Text("A completed inspection is read-only. Unverified evidence stays unverified.")
-        }
     }
 
     private func saveNotes() {
@@ -209,11 +233,12 @@ struct InspectionDetailView: View {
     private func loadPickedPhoto(_ item: PhotosPickerItem) async {
         defer { pickerItem = nil }
         do {
-            guard let data = try await item.loadTransferable(type: Data.self), let image = UIImage(data: data) else {
+            guard let data = try await item.loadTransferable(type: Data.self),
+                  let upright = ImagePreprocessor.uprightCGImage(fromImageData: data) else {
                 errorMessage = "The selected photo could not be read."
                 return
             }
-            prepareCapture(image, source: .photoLibrary)
+            capture = CapturedPhoto(image: upright, source: .photoLibrary)
         } catch {
             errorMessage = error.localizedDescription
         }
@@ -243,8 +268,8 @@ struct EvidenceRow: View {
                     StatusBadge(text: "Inspector: \(verification.confirmedLabel.displayName) · \(verification.severity.displayName)",
                                 systemImage: "person.fill.checkmark", tint: AEGISColor.verified)
                 } else {
-                    StatusBadge(text: "Awaiting verification", systemImage: "person.crop.circle.badge.questionmark",
-                                tint: AEGISColor.pending)
+                    let status = evidence.observationStatus      // awaiting, or closed without verification
+                    StatusBadge(text: status.displayName, systemImage: status.systemImage, tint: AEGISColor.pending)
                 }
                 Text(evidence.capturedAt.formatted(date: .omitted, time: .shortened))
                     .font(AEGISFont.caption).foregroundStyle(.secondary)

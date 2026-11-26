@@ -13,12 +13,19 @@ nonisolated enum RepositoryError: LocalizedError, Equatable {
     case emptyName
     case inspectionCompleted
     case verificationRequiresDetection
+    case modificationMustChangeClassification
+    case evidenceAwaitingVerification(Int)
+    case severityRequiresCrack
 
     var errorDescription: String? {
         switch self {
         case .emptyName: "A name is required."
         case .inspectionCompleted: "This inspection is completed and can no longer be changed."
         case .verificationRequiresDetection: "Evidence must have an AI result before it can be verified."
+        case .modificationMustChangeClassification: "A modified classification must differ from the AI result; use Accept instead."
+        case .severityRequiresCrack: "Severity can only be recorded when the inspector classifies the region as a crack."
+        case .evidenceAwaitingVerification(let count):
+            "\(count) observation\(count == 1 ? " is" : "s are") still awaiting verification. Verify every observation before completing the inspection."
         }
     }
 }
@@ -37,12 +44,14 @@ protocol InspectionRepository {
     func complete(_ inspection: Inspection) throws
     @discardableResult
     func addEvidence(to inspection: Inspection, id: UUID, source: EvidenceSource, files: EvidenceFileStore.StoredFiles,
-                     originalPixelSize: (width: Int, height: Int), region: PixelRegion,
+                     originalPixelSize: (width: Int, height: Int), region: PixelRegion, concreteSurfaceConfirmed: Bool,
                      classification: CrackClassification) throws -> Evidence
     @discardableResult
     func verify(_ evidence: Evidence, decision: VerificationDecision, modifiedLabel: CrackLabel?, severity: Severity,
                 notes: String, inspectorName: String) throws -> Verification
     func allInspections() throws -> [Inspection]
+    /// True if any saved evidence record references a file with this name.
+    func isEvidenceFileReferenced(_ fileName: String) throws -> Bool
 }
 
 final class SwiftDataAssetRepository: AssetRepository {
@@ -108,8 +117,12 @@ final class SwiftDataInspectionRepository: InspectionRepository {
         try context.save()
     }
 
+    /// Completion makes the inspection read-only, so every observation must be verified first;
+    /// otherwise it could never be verified afterwards.
     func complete(_ inspection: Inspection) throws {
         guard inspection.status == .inProgress else { throw RepositoryError.inspectionCompleted }
+        let pending = inspection.evidenceAwaitingVerification.count
+        guard pending == 0 else { throw RepositoryError.evidenceAwaitingVerification(pending) }
         inspection.status = .completed
         inspection.completedAt = clock()
         inspection.updatedAt = clock()
@@ -118,17 +131,25 @@ final class SwiftDataInspectionRepository: InspectionRepository {
 
     @discardableResult
     func addEvidence(to inspection: Inspection, id: UUID, source: EvidenceSource, files: EvidenceFileStore.StoredFiles,
-                     originalPixelSize: (width: Int, height: Int), region: PixelRegion,
+                     originalPixelSize: (width: Int, height: Int), region: PixelRegion, concreteSurfaceConfirmed: Bool,
                      classification: CrackClassification) throws -> Evidence {
         guard inspection.status == .inProgress else { throw RepositoryError.inspectionCompleted }
         let evidence = Evidence(source: source, originalFileName: files.originalFileName, regionFileName: files.regionFileName,
-                                originalPixelSize: originalPixelSize, region: region, inspection: inspection, now: clock())
+                                originalPixelSize: originalPixelSize, region: region,
+                                concreteSurfaceConfirmed: concreteSurfaceConfirmed, inspection: inspection, now: clock())
         evidence.id = id
         context.insert(evidence)
         let detection = DefectDetection(classification: classification, evidence: evidence)
         context.insert(detection)
         inspection.updatedAt = clock()
-        try context.save()
+        do {
+            try context.save()
+        } catch {
+            // Leave no half-created record behind in the context.
+            context.delete(detection)
+            context.delete(evidence)
+            throw error
+        }
         return evidence
     }
 
@@ -138,11 +159,9 @@ final class SwiftDataInspectionRepository: InspectionRepository {
         guard evidence.inspection?.status != .completed else { throw RepositoryError.inspectionCompleted }
         guard let detection = evidence.primaryDetection else { throw RepositoryError.verificationRequiresDetection }
         let ai = detection.predictedLabel
-        let confirmed: CrackLabel = switch decision {
-        case .accepted: ai
-        case .rejected: ai == .crack ? .noCrack : .crack
-        case .modified: modifiedLabel ?? ai
-        }
+        if decision == .modified, (modifiedLabel ?? ai) == ai { throw RepositoryError.modificationMustChangeClassification }
+        let confirmed = Self.confirmedLabel(ai: ai, decision: decision, modifiedLabel: modifiedLabel)
+        if confirmed == .noCrack, severity != .notAssessed { throw RepositoryError.severityRequiresCrack }
         if let existing = evidence.verification {
             existing.decision = decision
             existing.confirmedLabel = confirmed
@@ -164,5 +183,21 @@ final class SwiftDataInspectionRepository: InspectionRepository {
 
     func allInspections() throws -> [Inspection] {
         try context.fetch(FetchDescriptor<Inspection>(sortBy: [SortDescriptor(\.startedAt, order: .reverse)]))
+    }
+
+    /// The inspector's classification implied by a decision about the AI label.
+    static func confirmedLabel(ai: CrackLabel, decision: VerificationDecision, modifiedLabel: CrackLabel?) -> CrackLabel {
+        switch decision {
+        case .accepted: ai
+        case .rejected: ai == .crack ? .noCrack : .crack
+        case .modified: modifiedLabel ?? ai
+        }
+    }
+
+    func isEvidenceFileReferenced(_ fileName: String) throws -> Bool {
+        let descriptor = FetchDescriptor<Evidence>(predicate: #Predicate {
+            $0.originalFileName == fileName || $0.regionFileName == fileName
+        })
+        return try context.fetchCount(descriptor) > 0
     }
 }

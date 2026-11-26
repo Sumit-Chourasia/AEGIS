@@ -51,7 +51,9 @@ nonisolated enum CrackClassifierError: LocalizedError, Equatable {
         switch self {
         case .configurationMissing: "The model configuration file is missing from the app."
         case .configurationInvalid(let why): "The model configuration is invalid: \(why)."
-        case .modelNotBundled(let name): "The Core ML model \(name) is not included in this build."
+        case .modelNotBundled(let name):
+            "The Core ML model \(name) is not included in this build, so no classification can be produced. "
+                + "Developers: install it with ml/export/install_app_model.py and rebuild (see README.md)."
         case .modelMismatch(let why): "The bundled model does not match its configuration: \(why)."
         case .preprocessingFailed: "The selected region could not be prepared for the model."
         case .outputMissing(let name): "The model did not return the expected output \(name)."

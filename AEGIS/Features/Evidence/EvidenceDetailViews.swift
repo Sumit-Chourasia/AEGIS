@@ -29,6 +29,7 @@ struct EvidenceDetailView: View {
                 if let detection = evidence.primaryDetection {
                     ClassificationSummary(predictedLabel: detection.predictedLabel, crackScore: detection.crackScore,
                                           threshold: detection.decisionThreshold, modelVersion: detection.modelVersion)
+                    ScopeConfirmationNote(confirmed: evidence.concreteSurfaceConfirmed)
                     LabeledContent("Classified", value: detection.createdAt.formatted(date: .abbreviated, time: .standard))
                 } else {
                     Text("No AI result recorded.").foregroundStyle(.secondary)
@@ -38,11 +39,14 @@ struct EvidenceDetailView: View {
                 if let verification = evidence.verification {
                     LabeledContent("Decision", value: verification.decision.displayName)
                     LabeledContent("Inspector classification", value: verification.confirmedLabel.displayName)
-                    LabeledContent("Severity") {
+                    HStack {
+                        Text("Severity")
+                            .alignmentGuide(.listRowSeparatorLeading) { _ in 0 }
+                        Spacer()
                         StatusBadge(text: verification.severity.displayName, systemImage: "exclamationmark.triangle",
                                     tint: AEGISColor.severity(verification.severity))
                     }
-                    if !verification.notes.isEmpty { Text(verification.notes) }
+                    if !verification.notes.isEmpty { LabeledContent("Notes", value: verification.notes) }
                     LabeledContent("Verified by", value: "\(verification.inspectorName), \(verification.verifiedAt.formatted(date: .abbreviated, time: .shortened))")
                 } else {
                     Text("Not yet verified.").foregroundStyle(AEGISColor.pending)
@@ -92,17 +96,30 @@ struct VerificationEditorView: View {
                     Picker("Classification", selection: $modifiedLabel) {
                         ForEach(CrackLabel.allCases) { Text($0.displayName).tag($0) }
                     }
+                    if modificationMatchesAI {
+                        Text("This is the same as the AI result. Choose Accept instead, or select a different classification.")
+                            .font(AEGISFont.caption).foregroundStyle(AEGISColor.pending)
+                    }
                 }
                 Picker("Severity", selection: $severity) {
                     ForEach(Severity.allCases) { Text($0.displayName).tag($0) }
                 }
+                .disabled(resultingLabel == .noCrack)
                 .accessibilityIdentifier("severityPicker")
+                if resultingLabel == .noCrack {
+                    Text("Severity applies only when you classify the region as a crack.")
+                        .font(AEGISFont.caption).foregroundStyle(.secondary)
+                        .accessibilityIdentifier("severityNotApplicableNote")
+                }
             }
             Section("Notes") {
                 TextField("Observations, extent, location on the asset…", text: $notes, axis: .vertical)
                     .lineLimit(3...8)
                     .accessibilityIdentifier("verificationNotesField")
+            }
+            Section("Inspector") {
                 TextField("Inspector name", text: $inspectorName)
+                    .textContentType(.name)
             }
             Section {
                 Text("Your decision is stored separately from the AI result, which is never changed.")
@@ -116,7 +133,7 @@ struct VerificationEditorView: View {
         .toolbar {
             ToolbarItem(placement: .confirmationAction) {
                 Button("Save", action: save)
-                    .disabled(inspectorName.trimmingCharacters(in: .whitespaces).isEmpty)
+                    .disabled(inspectorName.trimmingCharacters(in: .whitespaces).isEmpty || modificationMatchesAI)
                     .accessibilityIdentifier("saveVerificationButton")
             }
             ToolbarItem(placement: .cancellationAction) { Button("Later", action: onSaved) }
@@ -125,15 +142,36 @@ struct VerificationEditorView: View {
             inspectorName = evidence.verification?.inspectorName ?? evidence.inspection?.inspectorName ?? defaultInspector
             if let v = evidence.verification {
                 decision = v.decision; modifiedLabel = v.confirmedLabel; severity = v.severity; notes = v.notes
+            } else if let ai = evidence.primaryDetection?.predictedLabel {
+                // "Modify" means choosing a different classification, so offer the alternative first.
+                // This only presets the picker; the decision itself stays the inspector's choice.
+                modifiedLabel = ai == .crack ? .noCrack : .crack
             }
+            if resultingLabel == .noCrack { severity = .notAssessed }   // e.g. older records with a severity
         }
+        .onChange(of: resultingLabel) { _, label in
+            if label == .noCrack { severity = .notAssessed }
+        }
+    }
+
+    /// The inspector classification this form would save.
+    private var resultingLabel: CrackLabel? {
+        evidence.primaryDetection.map {
+            SwiftDataInspectionRepository.confirmedLabel(ai: $0.predictedLabel, decision: decision,
+                                                         modifiedLabel: decision == .modified ? modifiedLabel : nil)
+        }
+    }
+
+    /// "Modify" must change the classification; an identical label is an Accept.
+    private var modificationMatchesAI: Bool {
+        decision == .modified && modifiedLabel == evidence.primaryDetection?.predictedLabel
     }
 
     private func save() {
         do {
             try SwiftDataInspectionRepository(context: context)
                 .verify(evidence, decision: decision, modifiedLabel: decision == .modified ? modifiedLabel : nil,
-                        severity: severity, notes: notes, inspectorName: inspectorName)
+                        severity: resultingLabel == .crack ? severity : .notAssessed, notes: notes, inspectorName: inspectorName)
             onSaved()
         } catch {
             errorMessage = error.localizedDescription

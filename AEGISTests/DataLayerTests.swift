@@ -41,11 +41,13 @@ struct DataLayerTests {
 
         let evidence = try inspections.addEvidence(to: inspection, id: UUID(), source: .photoLibrary, files: files,
                                                    originalPixelSize: (4032, 3024), region: PixelRegion(x: 10, y: 20, side: 500),
+                                                   concreteSurfaceConfirmed: true,
                                                    classification: try classification(0.83))
         let detection = try #require(evidence.primaryDetection)
         #expect(detection.predictedLabel == .crack && detection.crackScore == 0.83 && detection.decisionThreshold == 0.21)
         #expect(detection.modelVersion == "mobilenet_v3_large_v1-fp32" && detection.modelInputWidth == 224)
         #expect(evidence.verification == nil && evidence.region == PixelRegion(x: 10, y: 20, side: 500))
+        #expect(evidence.concreteSurfaceConfirmed)
 
         // Accept: inspector label equals the AI label.
         let v1 = try inspections.verify(evidence, decision: .accepted, modifiedLabel: nil, severity: .medium, notes: "hairline", inspectorName: "S. C.")
@@ -53,9 +55,20 @@ struct DataLayerTests {
         // Reject: inspector label is the opposite; the SAME verification record is updated.
         let v2 = try inspections.verify(evidence, decision: .rejected, modifiedLabel: nil, severity: .notAssessed, notes: "stain", inspectorName: "S. C.")
         #expect(v2.id == v1.id && v2.confirmedLabel == .noCrack)
-        // Modify: inspector chooses the label explicitly.
-        let v3 = try inspections.verify(evidence, decision: .modified, modifiedLabel: .crack, severity: .high, notes: "", inspectorName: "S. C.")
-        #expect(v3.confirmedLabel == .crack && v3.decision == .modified)
+        // Modify must change the label: identical to the AI result is refused (that is an Accept).
+        #expect(throws: RepositoryError.modificationMustChangeClassification) {
+            try inspections.verify(evidence, decision: .modified, modifiedLabel: .crack, severity: .high, notes: "", inspectorName: "S. C.")
+        }
+        // Severity belongs to cracks: a "no crack" classification cannot carry one.
+        #expect(throws: RepositoryError.severityRequiresCrack) {
+            try inspections.verify(evidence, decision: .modified, modifiedLabel: .noCrack, severity: .low, notes: "", inspectorName: "S. C.")
+        }
+        #expect(throws: RepositoryError.severityRequiresCrack) {
+            try inspections.verify(evidence, decision: .rejected, modifiedLabel: nil, severity: .critical, notes: "", inspectorName: "S. C.")
+        }
+        #expect(evidence.verification?.decision == .rejected && evidence.verification?.severity == .notAssessed)   // unchanged by refusals
+        let v3 = try inspections.verify(evidence, decision: .modified, modifiedLabel: .noCrack, severity: .notAssessed, notes: "", inspectorName: "S. C.")
+        #expect(v3.id == v1.id && v3.confirmedLabel == .noCrack && v3.decision == .modified)
         // The AI output is unchanged by any verification.
         #expect(detection.predictedLabel == .crack && detection.crackScore == 0.83)
         #expect(try context.fetch(FetchDescriptor<DefectDetection>()).count == 1)
@@ -68,7 +81,8 @@ struct DataLayerTests {
         let inspection = try inspections.startInspection(for: asset, title: "T", inspectorName: "I", notes: "")
         let evidence = try inspections.addEvidence(to: inspection, id: UUID(), source: .camera, files: files,
                                                    originalPixelSize: (100, 100), region: PixelRegion(x: 0, y: 0, side: 100),
-                                                   classification: try classification(0.05))
+                                                   concreteSurfaceConfirmed: true, classification: try classification(0.05))
+        try inspections.verify(evidence, decision: .accepted, modifiedLabel: nil, severity: .notAssessed, notes: "", inspectorName: "I")
         try inspections.complete(inspection)
         #expect(inspection.status == .completed && inspection.completedAt != nil)
         #expect(throws: RepositoryError.inspectionCompleted) { try inspections.complete(inspection) }
@@ -85,7 +99,7 @@ struct DataLayerTests {
         let repo = SwiftDataInspectionRepository(context: first)
         let inspection = try repo.startInspection(for: asset, title: "T", inspectorName: "I", notes: "n")
         let evidence = try repo.addEvidence(to: inspection, id: UUID(), source: .camera, files: files, originalPixelSize: (10, 10),
-                                            region: PixelRegion(x: 0, y: 0, side: 10), classification: try classification(0.5))
+                                            region: PixelRegion(x: 0, y: 0, side: 10), concreteSurfaceConfirmed: true, classification: try classification(0.5))
         try repo.verify(evidence, decision: .accepted, modifiedLabel: nil, severity: .low, notes: "ok", inspectorName: "I")
 
         let second = ModelContext(container)          // a fresh context reads the saved state
@@ -112,5 +126,72 @@ struct DataLayerTests {
         #expect(throws: RepositoryError.verificationRequiresDetection) {
             try inspections.verify(bare, decision: .accepted, modifiedLabel: nil, severity: .low, notes: "", inspectorName: "I")
         }
+    }
+
+    @Test func completionIsRefusedWhileObservationsAwaitVerification() throws {
+        let (_, assets, inspections) = try setUp()
+        let asset = try assets.createAsset(name: "Deck", type: .bridge, locationDescription: "", notes: "")
+        let inspection = try inspections.startInspection(for: asset, title: "T", inspectorName: "I", notes: "")
+        func add(_ score: Double) throws -> Evidence {
+            try inspections.addEvidence(to: inspection, id: UUID(), source: .camera, files: files, originalPixelSize: (100, 100),
+                                        region: PixelRegion(x: 0, y: 0, side: 100), concreteSurfaceConfirmed: true,
+                                        classification: try classification(score))
+        }
+        let first = try add(0.9), second = try add(0.05)
+        #expect(inspection.evidenceAwaitingVerification.map(\.id) == [first.id, second.id])
+        #expect(throws: RepositoryError.evidenceAwaitingVerification(2)) { try inspections.complete(inspection) }
+        #expect(inspection.status == .inProgress && inspection.completedAt == nil)
+
+        // Returning to an observation and verifying it reduces what still needs attention.
+        try inspections.verify(first, decision: .accepted, modifiedLabel: nil, severity: .high, notes: "", inspectorName: "I")
+        #expect(throws: RepositoryError.evidenceAwaitingVerification(1)) { try inspections.complete(inspection) }
+        try inspections.verify(second, decision: .accepted, modifiedLabel: nil, severity: .notAssessed, notes: "", inspectorName: "I")
+        #expect(inspection.evidenceAwaitingVerification.isEmpty)
+        try inspections.complete(inspection)
+        #expect(inspection.status == .completed && inspection.completedAt != nil)
+    }
+
+    @Test func emptyInspectionsCanBeCompleted() throws {
+        let (_, assets, inspections) = try setUp()
+        let asset = try assets.createAsset(name: "Wall", type: .retainingWall, locationDescription: "", notes: "")
+        let inspection = try inspections.startInspection(for: asset, title: "T", inspectorName: "I", notes: "")
+        try inspections.complete(inspection)
+        #expect(inspection.status == .completed)
+    }
+
+    @Test func observationStatusDistinguishesAwaitingCrackRejectedAndOtherResolved() throws {
+        let (context, assets, inspections) = try setUp()
+        let asset = try assets.createAsset(name: "Pier", type: .bridge, locationDescription: "", notes: "")
+        let inspection = try inspections.startInspection(for: asset, title: "T", inspectorName: "I", notes: "")
+        func add(_ score: Double) throws -> Evidence {
+            try inspections.addEvidence(to: inspection, id: UUID(), source: .camera, files: files, originalPixelSize: (100, 100),
+                                        region: PixelRegion(x: 0, y: 0, side: 100), concreteSurfaceConfirmed: true,
+                                        classification: try classification(score))
+        }
+        let pending = try add(0.9)
+        #expect(pending.observationStatus == .awaitingVerification)
+
+        let acceptedCrack = try add(0.9)
+        try inspections.verify(acceptedCrack, decision: .accepted, modifiedLabel: nil, severity: .medium, notes: "", inspectorName: "I")
+        #expect(acceptedCrack.observationStatus == .verifiedCrack)
+
+        let missedCrack = try add(0.05)            // AI said no crack; inspector says crack
+        try inspections.verify(missedCrack, decision: .rejected, modifiedLabel: nil, severity: .low, notes: "", inspectorName: "I")
+        #expect(missedCrack.observationStatus == .verifiedCrack)
+
+        let falsePositive = try add(0.9)           // AI said crack; inspector says no crack
+        try inspections.verify(falsePositive, decision: .modified, modifiedLabel: .noCrack, severity: .notAssessed, notes: "", inspectorName: "I")
+        #expect(falsePositive.observationStatus == .rejectedAI)
+
+        let agreedNoCrack = try add(0.05)
+        try inspections.verify(agreedNoCrack, decision: .accepted, modifiedLabel: nil, severity: .notAssessed, notes: "", inspectorName: "I")
+        #expect(agreedNoCrack.observationStatus == .otherResolved)
+
+        // Data recorded before completion required verification stays visible as unverified.
+        let legacy = try add(0.9)
+        inspection.status = .completed
+        try context.save()
+        #expect(legacy.observationStatus == .closedUnverified && pending.observationStatus == .closedUnverified)
+        #expect(inspection.evidenceAwaitingVerification.isEmpty)
     }
 }

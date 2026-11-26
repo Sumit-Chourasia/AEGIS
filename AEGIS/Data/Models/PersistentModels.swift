@@ -72,6 +72,8 @@ final class Inspection {
     }
 
     var sortedEvidence: [Evidence] { evidence.sorted { $0.capturedAt < $1.capturedAt } }
+    /// Evidence that must be verified before this inspection can be completed.
+    var evidenceAwaitingVerification: [Evidence] { sortedEvidence.filter { $0.observationStatus == .awaitingVerification } }
 }
 
 @Model
@@ -89,6 +91,10 @@ final class Evidence {
     var regionX: Int
     var regionY: Int
     var regionSide: Int
+    /// The inspector confirmed, before analysis, that the region is a close-up of a concrete
+    /// surface (the model's training scope). A workflow safeguard, not proof of suitability.
+    /// False for evidence recorded before this confirmation existed.
+    var concreteSurfaceConfirmed: Bool = false
     var inspection: Inspection?
 
     @Relationship(deleteRule: .cascade, inverse: \DefectDetection.evidence)
@@ -98,9 +104,11 @@ final class Evidence {
     var verification: Verification?
 
     init(source: EvidenceSource, originalFileName: String, regionFileName: String,
-         originalPixelSize: (width: Int, height: Int), region: PixelRegion, inspection: Inspection, now: Date = .now) {
+         originalPixelSize: (width: Int, height: Int), region: PixelRegion, concreteSurfaceConfirmed: Bool = false,
+         inspection: Inspection, now: Date = .now) {
         self.id = UUID()
         self.capturedAt = now
+        self.concreteSurfaceConfirmed = concreteSurfaceConfirmed
         self.sourceRaw = source.rawValue
         self.originalFileName = originalFileName
         self.regionFileName = regionFileName
@@ -116,6 +124,16 @@ final class Evidence {
     var region: PixelRegion { PixelRegion(x: regionX, y: regionY, side: regionSide) }
     /// The first (and, in this version, only) AI result for this evidence.
     var primaryDetection: DefectDetection? { detections.min { $0.createdAt < $1.createdAt } }
+
+    /// Derived from the AI result, the verification and the inspection status.
+    var observationStatus: ObservationStatus {
+        guard let detection = primaryDetection else { return .otherResolved }
+        guard let verification else {
+            return inspection?.status == .completed ? .closedUnverified : .awaitingVerification
+        }
+        if verification.confirmedLabel == .crack { return .verifiedCrack }
+        return detection.predictedLabel == .crack ? .rejectedAI : .otherResolved
+    }
 }
 
 /// Immutable AI output. Properties are only set by the initialiser.

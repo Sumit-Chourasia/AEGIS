@@ -27,17 +27,31 @@ final class AppServices {
     private(set) var classifier: (any CrackClassifier)?
 
     private let modelBundle: Bundle
+    /// Behave like a build without the Core ML package (UI tests of the unavailable state).
+    private let simulateMissingModelPackage: Bool
 
     init(modelContainer: ModelContainer, fileStore: EvidenceFileStore, persistenceWarning: String? = nil,
-         modelBundle: Bundle = .main) {
+         modelBundle: Bundle = .main, simulateMissingModelPackage: Bool = false) {
         self.modelContainer = modelContainer
         self.fileStore = fileStore
         self.persistenceWarning = persistenceWarning
         self.modelBundle = modelBundle
+        self.simulateMissingModelPackage = simulateMissingModelPackage
     }
 
+    /// Launch argument used only by UI tests to run against an empty, isolated store.
+    static let uiTestingIsolatedStoreArgument = "-AEGISUITestingIsolatedStore"
+    /// Launch argument used only by UI tests: behave as if the Core ML package was not installed
+    /// (the configuration is still read), to exercise the model-unavailable states.
+    static let uiTestingMissingModelArgument = "-AEGISUITestingMissingModel"
+
     /// Production wiring: persistent store and Application Support evidence folder.
-    static func live() -> AppServices {
+    static func live(arguments: [String] = ProcessInfo.processInfo.arguments) -> AppServices {
+        if arguments.contains(uiTestingIsolatedStoreArgument), let memory = try? PersistenceController.makeContainer(inMemory: true) {
+            let root = FileManager.default.temporaryDirectory.appendingPathComponent("AEGIS-UITest-\(UUID().uuidString)", isDirectory: true)
+            return AppServices(modelContainer: memory, fileStore: EvidenceFileStore(rootURL: root),
+                               simulateMissingModelPackage: arguments.contains(uiTestingMissingModelArgument))
+        }
         let root = (try? EvidenceFileStore.defaultRootURL())
             ?? FileManager.default.temporaryDirectory.appendingPathComponent("AEGIS/Evidence", isDirectory: true)
         do {
@@ -59,6 +73,7 @@ final class AppServices {
         do {
             let configuration = try CrackModelConfiguration.load(from: modelBundle)
             modelConfiguration = configuration
+            if simulateMissingModelPackage { throw CrackClassifierError.modelNotBundled(configuration.resourceName) }
             classifier = try await CoreMLCrackClassifier.load(configuration: configuration, bundle: modelBundle)
             modelStatus = .available
         } catch {

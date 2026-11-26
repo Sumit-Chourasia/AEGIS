@@ -54,6 +54,7 @@ struct RootView: View {
                 NavigationSplitView {
                     List(AppSection.allCases, selection: $sidebarSelection) { section in
                         Label(section.title, systemImage: section.systemImage).tag(section)
+                            .accessibilityIdentifier("sidebar-\(section.rawValue)")
                     }
                     .navigationTitle("AEGIS")
                 } detail: {
@@ -84,11 +85,22 @@ struct RootView: View {
     }
 }
 
+/// Screens reached by value-based links that are not a persistent model. All links in a stack
+/// are value-based so pushes stay in order.
+enum AppRoute: Hashable {
+    case observations
+}
+
 extension View {
     /// Navigation destinations shared by every section's stack.
     func aegisDestinations() -> some View {
         navigationDestination(for: Asset.self) { AssetDetailView(asset: $0) }
             .navigationDestination(for: Inspection.self) { InspectionDetailView(inspection: $0) }
             .navigationDestination(for: Evidence.self) { EvidenceDetailView(evidence: $0) }
+            .navigationDestination(for: AppRoute.self) { route in
+                switch route {
+                case .observations: ObservationListView()
+                }
+            }
     }
 }

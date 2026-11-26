@@ -13,23 +13,27 @@ import ImageIO
 import UniformTypeIdentifiers
 import CoreGraphics
 
-nonisolated enum EvidenceFileStoreError: LocalizedError {
+nonisolated enum EvidenceFileStoreError: LocalizedError, Equatable {
     case encodingFailed
     case fileMissing(String)
+    case fileAlreadyExists(String)
 
     var errorDescription: String? {
         switch self {
         case .encodingFailed: "The image could not be encoded for storage."
         case .fileMissing(let name): "The evidence file \(name) is missing."
+        case .fileAlreadyExists(let name): "An evidence file named \(name) already exists and was not overwritten."
         }
     }
 }
 
 actor EvidenceFileStore {
     nonisolated let rootURL: URL
+    private let fileManager: FileManager
 
-    init(rootURL: URL) {
+    init(rootURL: URL, fileManager: FileManager = .default) {
         self.rootURL = rootURL
+        self.fileManager = fileManager
     }
 
     /// Application Support/AEGIS/Evidence, excluded from iCloud backup is not forced: evidence
@@ -45,15 +49,35 @@ actor EvidenceFileStore {
         let regionFileName: String
     }
 
-    /// Writes the full upright photo (JPEG) and the selected region (PNG, lossless).
+    /// Writes the full upright photo (JPEG) and the selected region (PNG, lossless) as NEW files:
+    /// existing files are never overwritten, so the returned names belong only to this call. If
+    /// the second file cannot be written, the first is removed again.
     func store(original: CGImage, region: CGImage, evidenceID: UUID, inspectionID: UUID) throws -> StoredFiles {
         let folder = directory(for: inspectionID)
-        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        try fileManager.createDirectory(at: folder, withIntermediateDirectories: true)
         let originalName = "\(evidenceID.uuidString)-original.jpg"
         let regionName = "\(evidenceID.uuidString)-region.png"
-        try write(original, to: folder.appendingPathComponent(originalName), type: .jpeg, quality: 0.92)
-        try write(region, to: folder.appendingPathComponent(regionName), type: .png, quality: nil)
+        for name in [originalName, regionName] where fileManager.fileExists(atPath: folder.appendingPathComponent(name).path) {
+            throw EvidenceFileStoreError.fileAlreadyExists(name)
+        }
+        let originalURL = folder.appendingPathComponent(originalName)
+        try write(original, to: originalURL, type: .jpeg, quality: 0.92)
+        do {
+            try write(region, to: folder.appendingPathComponent(regionName), type: .png, quality: nil)
+        } catch {
+            try? fileManager.removeItem(at: originalURL)
+            throw error
+        }
         return StoredFiles(originalFileName: originalName, regionFileName: regionName)
+    }
+
+    /// Removes exactly the files returned by `store` for a record that was never saved.
+    /// Callers must first check that no saved record references them.
+    func removeUnsavedFiles(_ files: StoredFiles, inspectionID: UUID) throws {
+        for name in [files.originalFileName, files.regionFileName] {
+            let url = fileURL(named: name, inspectionID: inspectionID)
+            if fileManager.fileExists(atPath: url.path) { try fileManager.removeItem(at: url) }
+        }
     }
 
     func fileURL(named name: String, inspectionID: UUID) -> URL {
@@ -76,8 +100,8 @@ actor EvidenceFileStore {
 
     func deleteFiles(for inspectionID: UUID) throws {
         let folder = directory(for: inspectionID)
-        if FileManager.default.fileExists(atPath: folder.path) {
-            try FileManager.default.removeItem(at: folder)
+        if fileManager.fileExists(atPath: folder.path) {
+            try fileManager.removeItem(at: folder)
         }
     }
 
@@ -94,10 +118,16 @@ actor EvidenceFileStore {
         if let quality { props[kCGImageDestinationLossyCompressionQuality] = quality }
         CGImageDestinationAddImage(dest, image, props as CFDictionary)
         guard CGImageDestinationFinalize(dest) else {
-            try? FileManager.default.removeItem(at: tmp)
+            try? fileManager.removeItem(at: tmp)
             throw EvidenceFileStoreError.encodingFailed
         }
-        // Atomic replace so a crash never leaves a half-written evidence file.
-        _ = try FileManager.default.replaceItemAt(url, withItemAt: tmp)
+        // Atomic rename so a crash never leaves a half-written evidence file. moveItem fails if
+        // the destination exists, so an existing evidence file is never replaced.
+        do {
+            try fileManager.moveItem(at: tmp, to: url)
+        } catch {
+            try? fileManager.removeItem(at: tmp)
+            throw error
+        }
     }
 }

@@ -16,7 +16,7 @@ struct DashboardView: View {
     @State private var showingNewAsset = false
 
     private var activeInspections: Int { inspections.filter { $0.status == .inProgress }.count }
-    private var awaitingVerification: Int { evidence.filter { !$0.detections.isEmpty && $0.verification == nil }.count }
+    private var awaitingVerification: Int { evidence.filter { $0.observationStatus == .awaitingVerification }.count }
     private var highPriority: Int {
         verifications.filter { $0.confirmedLabel == .crack && $0.severity.isHighPriority }.count
     }
@@ -46,6 +46,16 @@ struct DashboardView: View {
                         }
                         .listRowInsets(EdgeInsets())
                         .listRowBackground(Color.clear)
+                    }
+                    Section("Observations") {
+                        NavigationLink(value: AppRoute.observations) {
+                            LabeledContent {
+                                Text(evidence.count, format: .number)
+                            } label: {
+                                Label("All observations by status", systemImage: "list.bullet.rectangle")
+                            }
+                        }
+                        .accessibilityIdentifier("observationsLink")
                     }
                     Section("Recent inspections") {
                         if inspections.isEmpty {

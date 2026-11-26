@@ -27,6 +27,7 @@ struct EvidenceCaptureFlow: View {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Classify") { showingAnalysis = true }
+                        .disabled(!workflow.concreteSurfaceConfirmed)
                         .accessibilityIdentifier("classifyRegionButton")
                 }
             }
@@ -41,7 +42,7 @@ struct RegionSelectionView: View {
     @Bindable var workflow: EvidenceWorkflow
     @State private var dragStart: CGPoint?
 
-    private var uiImage: UIImage { UIImage(cgImage: workflow.photo.image) }
+    private var uiImage: UIImage { UIImage(cgImage: workflow.photo.preview) }
 
     var body: some View {
         VStack(spacing: AEGISSpacing.m) {
@@ -82,7 +83,7 @@ struct RegionSelectionView: View {
 
             VStack(alignment: .leading, spacing: AEGISSpacing.s) {
                 HStack(alignment: .top, spacing: AEGISSpacing.m) {
-                    if let crop = workflow.regionImage() {
+                    if let crop = workflow.displayRegionImage() {
                         Image(uiImage: UIImage(cgImage: crop))
                             .resizable()
                             .interpolation(.high)
@@ -108,6 +109,7 @@ struct RegionSelectionView: View {
                     Image(systemName: "plus.magnifyingglass")
                 }
                 .accessibilityIdentifier("regionSizeSlider")
+                InputScopeConfirmation(isConfirmed: $workflow.concreteSurfaceConfirmed)
             }
             .padding(.horizontal)
             AIAssistanceNotice(compact: true).padding(.horizontal)
@@ -124,6 +126,26 @@ struct RegionSelectionView: View {
     }
 }
 
+/// Asks the inspector to confirm the region is within the model's training scope before
+/// analysis. The app cannot recognise unsupported images itself, so this is a workflow
+/// safeguard, not a check of the image.
+struct InputScopeConfirmation: View {
+    @Binding var isConfirmed: Bool
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: AEGISSpacing.xs) {
+            Toggle(isOn: $isConfirmed) {
+                Text("The region is a close-up of a concrete surface").font(AEGISFont.metadata.weight(.semibold))
+            }
+            .accessibilityIdentifier("concreteSurfaceToggle")
+            Text("The model was trained only on close-up photos of concrete surfaces. It cannot tell when a photo is outside that scope and will still return a score, so results for other subjects (vegetation, other materials, distant or general views) are not reliable and must not be used.")
+                .font(AEGISFont.caption)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+}
+
 /// Runs the real on-device classifier on the selected region and saves the evidence.
 struct AnalysisView: View {
     let workflow: EvidenceWorkflow
@@ -137,7 +159,7 @@ struct AnalysisView: View {
     var body: some View {
         List {
             Section {
-                if let crop = workflow.regionImage(for: workflow.classifiedRegion ?? workflow.region) {
+                if let crop = workflow.displayRegionImage(for: workflow.classifiedRegion ?? workflow.region) {
                     Image(uiImage: UIImage(cgImage: crop))
                         .resizable()
                         .scaledToFit()
@@ -184,6 +206,7 @@ struct AnalysisView: View {
             if let result = workflow.classification {
                 ClassificationSummary(predictedLabel: result.predictedLabel, crackScore: result.crackScore,
                                       threshold: result.decisionThreshold, modelVersion: result.modelVersion)
+                ScopeConfirmationNote(confirmed: workflow.concreteSurfaceConfirmed)
                 Button {
                     Task { await save() }
                 } label: {
@@ -204,6 +227,26 @@ struct AnalysisView: View {
         } catch {
             saveError = error.localizedDescription
         }
+    }
+}
+
+/// States what the inspector confirmed about the input, without implying the app checked it.
+struct ScopeConfirmationNote: View {
+    let confirmed: Bool
+
+    var body: some View {
+        Label {
+            Text(confirmed
+                 ? "Inspector confirmed a close-up concrete surface. This confirmation is not proof that the image suits the model."
+                 : "No concrete-surface confirmation was recorded for this region. Treat the AI result with extra caution.")
+                .font(AEGISFont.caption)
+                .fixedSize(horizontal: false, vertical: true)
+        } icon: {
+            Image(systemName: confirmed ? "person.fill.checkmark" : "exclamationmark.triangle")
+                .foregroundStyle(confirmed ? AEGISColor.verified : AEGISColor.pending)
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("scopeConfirmationNote")
     }
 }
 

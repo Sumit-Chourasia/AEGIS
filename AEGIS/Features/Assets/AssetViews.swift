@@ -54,7 +54,7 @@ struct AssetRow: View {
                     .foregroundStyle(.secondary)
             }
             Spacer()
-            Text("\(asset.inspections.count) inspections")
+            Text("^[\(asset.inspections.count) inspection](inflect: true)")
                 .font(AEGISFont.caption)
                 .foregroundStyle(.secondary)
         }
@@ -129,9 +129,13 @@ struct AssetDetailView: View {
     @State private var showingNewInspection = false
 
     private var inspections: [Inspection] { asset.inspections.sorted { $0.startedAt > $1.startedAt } }
-    private var openFindings: Int {
-        asset.inspections.flatMap(\.evidence).filter {
-            $0.verification?.confirmedLabel == .crack || ($0.verification == nil && $0.primaryDetection?.predictedLabel == .crack)
+    private var observations: [Evidence] { asset.inspections.flatMap(\.evidence) }
+    /// Observations the inspector classified as a crack.
+    private var verifiedCracks: Int { observations.filter { $0.observationStatus == .verifiedCrack }.count }
+    /// AI "crack" results nobody has verified yet (awaiting, or closed without verification).
+    private var unverifiedAICracks: Int {
+        observations.filter {
+            [.awaitingVerification, .closedUnverified].contains($0.observationStatus) && $0.primaryDetection?.predictedLabel == .crack
         }.count
     }
 
@@ -141,7 +145,10 @@ struct AssetDetailView: View {
                 LabeledContent("Type", value: asset.assetType.displayName)
                 if !asset.locationDescription.isEmpty { LabeledContent("Location", value: asset.locationDescription) }
                 LabeledContent("Created", value: asset.createdAt.formatted(date: .abbreviated, time: .shortened))
-                LabeledContent("Crack findings (AI or confirmed)", value: "\(openFindings)")
+                LabeledContent("Inspector-verified cracks", value: "\(verifiedCracks)")
+                    .accessibilityIdentifier("assetVerifiedCracks")
+                LabeledContent("Unverified AI crack results", value: "\(unverifiedAICracks)")
+                    .accessibilityIdentifier("assetUnverifiedAICracks")
                 if !asset.notes.isEmpty { Text(asset.notes).font(AEGISFont.metadata) }
             }
             Section("Inspections") {
@@ -151,6 +158,7 @@ struct AssetDetailView: View {
                 .accessibilityIdentifier("startInspectionButton")
                 ForEach(inspections) { inspection in
                     NavigationLink(value: inspection) { InspectionRow(inspection: inspection, showsAsset: false) }
+                        .accessibilityIdentifier("inspectionRow")
                 }
             }
         }

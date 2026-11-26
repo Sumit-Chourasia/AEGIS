@@ -18,17 +18,21 @@ struct ModelInfoView: View {
                     ProgressView("Loading on-device model…")
                 case .available:
                     StatusBadge(text: "On-device model loaded", systemImage: "checkmark.circle", tint: AEGISColor.verified)
+                        .accessibilityIdentifier("modelStatusValue")
                 case .unavailable(let reason):
                     Label(reason, systemImage: "xmark.octagon").foregroundStyle(.red)
+                        .accessibilityIdentifier("modelStatusValue")
                 }
             }
             if let config = services.modelConfiguration {
                 Section("Model") {
                     LabeledContent("Version", value: config.modelVersion)
+                        .accessibilityIdentifier("modelVersionValue")
                     LabeledContent("Architecture", value: config.architecture)
                     LabeledContent("Input", value: "\(config.inputWidth) × \(config.inputHeight) RGB")
                     LabeledContent("Classes", value: config.classes.joined(separator: ", "))
                     LabeledContent("Decision threshold", value: config.decisionThreshold.formatted(.number.precision(.fractionLength(2))))
+                        .accessibilityIdentifier("decisionThresholdValue")
                     LabeledContent("Threshold policy", value: config.thresholdPolicy)
                     LabeledContent("Validation (n = \(config.validationSummary.n))",
                                    value: "recall \(config.validationSummary.recall.formatted(.percent.precision(.fractionLength(1)))), precision \(config.validationSummary.precision.formatted(.percent.precision(.fractionLength(1))))")
